@@ -279,8 +279,8 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
 .g{display:grid;grid-template-columns:repeat(4,70px);gap:.5rem;justify-content:center;margin-bottom:1rem}
 .gc{width:70px;height:70px;border-radius:12px;background:rgba(255,107,157,.25);font-size:1.6rem;cursor:pointer;overflow:hidden;border:0;padding:0}
 .gc img{width:100%;height:100%;object-fit:cover}
-.cp{position:relative;width:200px;height:90px;border-radius:14px;overflow:hidden;background:rgba(255,215,0,.15);display:flex;align-items:center;justify-content:center;padding:.5rem;font-size:.85rem}
-.cp canvas{position:absolute;inset:0;touch-action:none}
+.cp{position:relative;width:150px;height:68px;border-radius:14px;overflow:hidden;background:rgba(255,215,0,.15);display:flex;align-items:center;justify-content:center;padding:.5rem;font-size:.85rem}
+.cp canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #ch-nav{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:1100;display:none;gap:.4rem;align-items:center}
 #ch-nav.show{display:flex}.dot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.3);border:0;padding:0;cursor:pointer}.dot.on{background:var(--color-primary)}
 #ow{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:5000;align-items:center;justify-content:center;padding:1rem}#ow.show{display:flex}
@@ -290,6 +290,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
 .screen:not(#s-gallery):not(#s-loading)::after{content:"";flex:0 0 calc(4.5rem + env(safe-area-inset-bottom,0px))}
 .chapter-content{min-height:100vh;min-height:100dvh}
 #ch-nav{background:rgba(5,5,16,.75);backdrop-filter:blur(8px);padding:.25rem .8rem;border-radius:50px}
+#s-final,#s-intro{position:fixed;overflow-x:hidden;overflow-y:auto}
 </style>
 </head>
 <body>
@@ -2151,7 +2152,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       g.addColorStop(0, '#c084fc'); g.addColorStop(1, '#ff6b9d'); x.fillStyle = g; x.fillRect(0, 0, 200, 90);
       x.fillStyle = '#fff'; x.font = '14px "Hind Siliguri",sans-serif'; x.textAlign = 'center'; x.fillText('ঘষে দেখো ✨', 100, 50);
       let down = false;
-      const sc = function(e) { if (!down) return; const r = cv.getBoundingClientRect(); x.globalCompositeOperation = 'destination-out'; x.beginPath(); x.arc(e.clientX - r.left, e.clientY - r.top, 16, 0, 7); x.fill(); };
+      const sc = function(e) { if (!down) return; const r = cv.getBoundingClientRect(); x.globalCompositeOperation = 'destination-out'; x.beginPath(); x.arc((e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height, 18, 0, 7); x.fill(); };
       cv.onpointerdown = function(e) { down = true; sc(e); }; cv.onpointermove = sc; cv.onpointerup = function() { down = false; };
       d.appendChild(cv); c.appendChild(d);
     });
