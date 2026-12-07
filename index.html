@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0a0a1a">
+<meta name="robots" content="noindex,nofollow">
 <meta name="description" content="তোমার জন্য একটা বিশেষ উপহার — ভালোবাসার ডিজিটাল অ্যালবাম">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -11,8 +12,8 @@
 <title>Forever Us ❤️</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
-<link rel="manifest" id="manifest-link">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@600;700&family=Galada&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
 <style>
 :root {
   --color-primary: #ff6b9d;
@@ -23,7 +24,7 @@
   --color-border: rgba(255,255,255,0.08);
   --font-body: 'Hind Siliguri', sans-serif;
   --font-serif: 'Playfair Display', serif;
-  --font-hand: 'Dancing Script', cursive;
+  --font-hand: 'Dancing Script','Galada',cursive;
   --radius: 24px;
   --shadow: 0 25px 60px rgba(0,0,0,0.4);
   --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -263,6 +264,26 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
   .final-counter-nums { gap: 0.5rem; }
   .final-count-box { min-width: 65px; padding: 0.6rem 0.8rem; }
 }
+
+#s-intro,#s-countdown,#s-questions,#s-letter,#s-final,#s-lock,#s-quiz,#s-game,#s-timeline{justify-content:safe center}
+#s-lock,#s-quiz,#s-game,#s-timeline{background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);align-items:center;text-align:center;padding:1.5rem}
+#stars-canvas{z-index:1;opacity:.5}
+.btn-letter-next{visibility:hidden}.btn-letter-next.visible{visibility:visible}
+.slide-img.active{animation:slideIn .4s ease,kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07) translate(1%,-1%)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pill{background:var(--color-surface);border:1px solid var(--color-border);border-radius:16px;padding:.9rem 1.2rem;color:#fff;font:inherit;cursor:pointer;margin:.3rem}
+.pill:hover{border-color:var(--color-primary)}.pill.ok{background:#1f7a4d}.pill.bad{background:#7a1f3d}
+.sm{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;padding:.5rem 1.1rem;border-radius:50px;cursor:pointer;font-family:var(--font-body);margin:.3rem}
+.cap{font-size:.85rem;color:rgba(255,255,255,.75);text-align:center;margin-bottom:1rem;min-height:1.2em}
+.g{display:grid;grid-template-columns:repeat(4,70px);gap:.5rem;justify-content:center;margin-bottom:1rem}
+.gc{width:70px;height:70px;border-radius:12px;background:rgba(255,107,157,.25);font-size:1.6rem;cursor:pointer;overflow:hidden;border:0;padding:0}
+.gc img{width:100%;height:100%;object-fit:cover}
+.cp{position:relative;width:200px;height:90px;border-radius:14px;overflow:hidden;background:rgba(255,215,0,.15);display:flex;align-items:center;justify-content:center;padding:.5rem;font-size:.85rem}
+.cp canvas{position:absolute;inset:0;touch-action:none}
+#ch-nav{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:1100;display:none;gap:.4rem;align-items:center}
+#ch-nav.show{display:flex}.dot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.3);border:0;padding:0;cursor:pointer}.dot.on{background:var(--color-primary)}
+#ow{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:5000;align-items:center;justify-content:center;padding:1rem}#ow.show{display:flex}
 </style>
 </head>
 <body>
@@ -309,7 +330,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
   <div class="countdown-text" id="countdown-text">প্রস্তুত তো?</div>
 </section>
 
-<section class="screen" id="s-questions" role="main" aria-label="Questions" aria-hidden="true">
+<section class="screen" id="s-questions" aria-label="Questions" aria-hidden="true">
   <div class="q-card">
     <div class="q-badge" id="q-badge">💭 একটু জিজ্ঞেস করি</div>
     <div class="q-img-box" id="q-img-box">
@@ -318,8 +339,8 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
     <div class="q-counter" id="q-counter">প্রশ্ন ১ / ২০</div>
     <h2 class="q-text" id="q-text"></h2>
     <div class="q-btns">
-      <button class="btn-yes" id="btn-yes" aria-label="Yes, answer yes">হ্যাঁ 💕</button>
-      <button class="btn-no" id="btn-no" aria-label="No, answer no">না 🙈</button>
+      <button class="btn-yes" id="btn-yes">হ্যাঁ 💕</button>
+      <button class="btn-no" id="btn-no">না 🙈</button>
     </div>
     <p class="sr-only" id="q-hint">কীবোর্ডে Y চাপলে হ্যাঁ, N চাপলে না</p>
   </div>
@@ -420,7 +441,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
   <div class="chapter-bg" id="bg-baby-coming" aria-hidden="true"></div>
   <div class="chapter-content">
     <div class="ch-step">স্মৃতি · ৬ / ৮</div>
-    <div class="ch-date">📅 ২৮ জুন ২০২৪ · ভোর ৫টা</div>
+    <div class="ch-date">📅 ২৮ জুন ২০২৫ · ভোর ৫টা</div>
     <h2 class="ch-title">Baby Coming 🤰</h2>
     <p class="ch-desc">ভোরের সেই মুহূর্তে জানলাম — আমরা তিনজন হতে চলেছি!</p>
     <div class="ch-photo-frame"><div class="ch-photo-inner"><img class="ch-photo-img" id="main-baby-coming" src="" alt="Baby Coming" loading="lazy" decoding="async" onerror="this.style.opacity='0'"></div></div>
@@ -493,6 +514,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       <div class="letter-body" id="letter-body"></div>
       <div class="letter-sign"><div class="letter-sign-text" id="letter-sign-text">— তোমার সবচেয়ে প্রিয় মানুষ 🌹</div></div>
     </div>
+    <div style="text-align:center"><button class="sm" id="btn-skip">⏭ দ্রুত পড়ো</button><button class="sm" id="btn-voice" style="display:none">🎙️ আমার কণ্ঠে শোনো</button></div>
     <button class="btn-letter-next" id="btn-to-gallery">আমাদের সব স্মৃতি দেখো 📸</button>
   </div>
 </section>
@@ -501,6 +523,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
   <div class="slide-area" id="slide-area">
     <div id="slides" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center"></div>
   </div>
+  <div class="cap" id="slide-cap"></div>
   <div class="slide-ctrl">
     <button class="slide-btn" id="prev-btn" aria-label="Previous photo">◀</button>
     <span class="slide-num" id="slide-num" aria-live="polite">1 / 1</span>
@@ -525,10 +548,20 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
     </div>
   </div>
   <div class="final-hearts" aria-hidden="true">🎂 🎁 🌹 ❤️</div>
-  <button class="btn-share" id="btn-share" aria-label="Share this love">📤 শেয়ার করো</button>
+  <div class="ch-desc" style="position:relative;z-index:1;margin:1rem 0 0"><div id="f-marry"></div><div id="f-baby"></div></div>
+  <div id="cps" style="display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;position:relative;z-index:1;margin-top:1rem"></div>
+  <div id="ow-btns" style="position:relative;z-index:1;margin-top:1rem"></div>
+  <div style="position:relative;z-index:1;margin-top:1rem"><button class="sm" id="btn-card">🖼️ কার্ড সেভ করো</button><button class="sm" onclick="App.showScreen('s-game')">🧩 গেম</button><button class="sm" onclick="App.openTimeline()">📅 টাইমলাইন</button><button class="sm" id="btn-replay">🔁 আবার দেখো</button><button class="btn-share" id="btn-share">📤 শেয়ার করো</button></div>
 </section>
 
+<section class="screen" id="s-lock" aria-hidden="true"><div style="font-size:3rem">🔐</div><h2 class="ch-title">শুধু তোমার জন্য</h2><p class="ch-desc" id="lock-hint"></p><input id="pin" class="pill" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="PIN" style="text-align:center;font-size:1.4rem;letter-spacing:.5rem;width:200px"><button class="btn-start" id="pin-go" style="animation:none;margin-top:1rem">খোলো 💕</button><p id="pin-err" style="color:#ff9dc8;min-height:1.5em;margin-top:.5rem"></p></section>
+<section class="screen" id="s-quiz" aria-hidden="true"><div class="q-card"><div class="q-badge">🧠 কুইজ টাইম</div><div class="q-counter" id="qz-c"></div><h2 class="q-text" id="qz-q"></h2><div id="qz-o"></div><p id="qz-r" style="min-height:3em;margin-top:1rem"></p></div></section>
+<section class="screen" id="s-game" aria-hidden="true"><h2 class="ch-title">🧩 স্মৃতি মেলাও</h2><p class="ch-desc" id="gm-i"></p><div class="g" id="gm"></div><button class="sm" onclick="App.showScreen('s-final')">⬅️ ফিরে যাও</button></section>
+<section class="screen" id="s-timeline" aria-hidden="true"><h2 class="ch-title">📅 আমাদের টাইমলাইন</h2><div id="tl" style="max-width:420px;width:100%"></div><button class="sm" id="tl-back">⬅️ ফিরে যাও</button></section>
 </main>
+
+<div id="ch-nav" aria-label="স্মৃতি নেভিগেশন"></div>
+<div id="ow" role="dialog" aria-modal="true"><div class="popup-card"><div class="popup-emoji" id="ow-e"></div><p class="popup-quote" id="ow-t" style="white-space:pre-line"></p><button class="btn-popup" onclick="document.getElementById('ow').classList.remove('show')">বন্ধ করো</button></div></div>
 
 <script>
 (function() {
@@ -611,6 +644,16 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
   // ===================== CONFIGURATION =====================
   const CONFIG = {
     coupleDate: new Date('2019-09-26T00:00:00'),
+    babyDate: new Date('2026-02-26T08:20:00'),
+    pin: '2609', pinHint: 'হিন্ট: আমাদের প্রথম কথার দিন + মাস (DDMM)', // pin: '' দিলে লক বন্ধ
+    voice: 'music/voice.mp3',
+    coupons: ['🍽️ এক বেলা রান্না আমার তরফ থেকে','🎬 তোমার পছন্দের মুভি ডেট','💆 ১ ঘণ্টার রিল্যাক্সিং ম্যাসাজ'],
+    openWhen: [
+      {title:'যখন মন খারাপ', text:'জানি আজ দিনটা ভালো যাচ্ছে না। একটু নিঃশ্বাস নাও। আমি আছি, সবসময় তোমার পাশে। সব ঠিক হয়ে যাবে, আর আমি তোমার হাত ছাড়ব না। 💕'},
+      {title:'যখন আমাকে মিস করছ', text:'আমিও তোমাকে মিস করছি, হয়তো এই মুহূর্তেই! চোখ বন্ধ করে আমাদের প্রথম দেখার কথা ভাবো। খুব তাড়াতাড়ি তোমার কাছে ফিরছি। ❤️'},
+      {title:'যখন একটু হাসতে চাও', text:'ভাবো তো, আমাদের সোনামণি যখন প্রথম তোমার দিকে তাকিয়েছিল! হাসো, কারণ তোমার হাসিই আমার ওষুধ। 😄'}
+    ],
+    secret: 'তুমি গোপন বার্তাটা খুঁজে পেয়েছ! 🥰\nআমার সবচেয়ে বড় সারপ্রাইজ হলো তুমি। প্রতিদিন, নতুন করে। ভালোবাসি!',
     marriageDate: new Date('2023-05-14T00:00:00'),
     enableCursor: !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !('ontouchstart' in window),
     enableSound: false,
@@ -650,6 +693,8 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       return id; 
     }
   };
+
+  function capText(src) { const c = State.caps && State.caps[src]; return c ? [c.caption, c.date].filter(Boolean).join(' · ') : ''; }
 
   // ===================== ACCESSIBILITY MANAGER =====================
   const A11y = {
@@ -853,8 +898,10 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
         }
       };
       const animate = function() {
-        ctx.fillStyle = 'rgba(0,0,0,0.15)';
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillStyle = 'rgba(0,0,0,0.2)';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.globalCompositeOperation = 'source-over';
         fireworks = fireworks.filter(function(f) { return f.alpha > 0; });
         fireworks.forEach(function(f) {
           f.x += f.vx; f.y += f.vy; f.vy += 0.05; f.alpha -= 0.015;
@@ -922,7 +969,9 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       el.classList.add('active');
       el.setAttribute('aria-hidden', 'false');
       State.setTimeout(function() { el.style.opacity = '1'; }, 50);
-      window.scrollTo(0, 0);
+      el.scrollTop = 0; Nav.update(id);
+      if (id === 's-game') Game.start();
+      if (id === 's-timeline') Timeline.build();
 
       const heading = el.querySelector('h1, h2, .intro-title, .final-title, .letter-heading, .q-text, .ch-title');
       if (heading) A11y.focus(heading);
@@ -971,7 +1020,9 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       try {
         const res = await fetch('images.json');
         if (res.ok) {
-          State.manifest = await res.json();
+          const raw = await res.json();
+          State.videos = raw._videos || {}; delete raw._videos; State.caps = {}; State.manifest = {};
+          Object.keys(raw).forEach(function(k) { State.manifest[k] = (raw[k] || []).map(function(x) { if (typeof x === 'string') return x; State.caps[x.src] = x; return x.src; }); });
           State.allImages = Object.values(State.manifest).flat().filter(Boolean);
           manifestLoaded = true;
         }
@@ -1013,7 +1064,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
             if (text) text.textContent = STRINGS.loading.ready;
             if (status) status.textContent = loadedCount > 0 ? loadedCount + STRINGS.loading.imagesLoaded : '';
             Progress.hide();
-            State.setTimeout(function() { Screens.show('s-intro'); resolve(); }, 800);
+            State.setTimeout(function() { Screens.show(CONFIG.pin ? 's-lock' : 's-intro'); resolve(); }, 800);
             return;
           }
           if (bar) bar.style.width = progress + '%';
@@ -1087,6 +1138,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
         if (n <= 0) {
           if (el) el.textContent = '💕';
           A11y.announce(STRINGS.countdown.ready);
+          document.removeEventListener('keydown', handler);
           State.setTimeout(function() { if (callback) callback(); }, 600);
         } else {
           if (el) {
@@ -1191,6 +1243,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       if (counterEl) counterEl.textContent = STRINGS.questions.counter.replace('{current}', idx + 1).replace('{total}', this.list.length);
       if (textEl) textEl.textContent = this.list[idx];
       if (badgeEl) badgeEl.textContent = STRINGS.questions.badge;
+      Progress.show();
       Progress.update(idx, this.list.length);
 
       const img = document.getElementById('q-img');
@@ -1256,7 +1309,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
         noBtn.style.left = '';
         noBtn.style.top = '';
         noBtn.style.zIndex = '';
-        noBtn.style.transform = '';
+        noBtn.style.transform = ''; noBtn._ox = 0; noBtn._oy = 0;
       }
       State.noBtnRunCount = 0;
       State.questionIndex++;
@@ -1266,27 +1319,20 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       } else {
         Progress.update(this.list.length, this.list.length);
         Progress.hide();
-        Screens.show('s-chat');
-        Chapters.init();
+        Quiz.start();
       }
     },
 
     runNoButton(btn) {
       State.noBtnRunCount++;
       if (State.noBtnRunCount > 5) return;
-      const rect = btn.getBoundingClientRect();
-      const maxMove = 80;
-      const dx = (Math.random() - 0.5) * maxMove * 2;
-      const dy = (Math.random() - 0.5) * maxMove;
-      let newLeft = rect.left + dx;
-      let newTop = rect.top + dy;
-      newLeft = Math.max(10, Math.min(window.innerWidth - rect.width - 10, newLeft));
-      newTop = Math.max(10, Math.min(window.innerHeight - rect.height - 10, newTop));
-      btn.style.position = 'fixed';
-      btn.style.left = newLeft + 'px';
-      btn.style.top = newTop + 'px';
-      btn.style.zIndex = '9999';
-      btn.style.transition = 'all 0.2s ease';
+      const r = btn.getBoundingClientRect();
+      let dx = (Math.random() - 0.5) * 160, dy = (Math.random() - 0.5) * 80;
+      dx = Math.max(10 - r.left, Math.min(window.innerWidth - r.width - 10 - r.left, dx));
+      dy = Math.max(10 - r.top, Math.min(window.innerHeight - r.height - 10 - r.top, dy));
+      btn._ox = (btn._ox || 0) + dx; btn._oy = (btn._oy || 0) + dy;
+      btn.style.transition = 'transform 0.2s ease';
+      btn.style.transform = 'translate(' + btn._ox + 'px,' + btn._oy + 'px)';
     }
   };
 
@@ -1307,6 +1353,13 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
         const row = document.getElementById('thumbs-' + key);
         if (!row) return;
         row.innerHTML = '';
+        let cap = document.getElementById('cap-' + key);
+        if (!cap) { cap = document.createElement('div'); cap.className = 'cap'; cap.id = 'cap-' + key; row.parentNode.insertBefore(cap, row); }
+        cap.textContent = capText(imgs[0]);
+        if (State.videos && State.videos[key] && !document.getElementById('vid-' + key)) {
+          const v = document.createElement('video'); v.id = 'vid-' + key; v.src = State.videos[key]; v.controls = true; v.playsInline = true; v.preload = 'none';
+          v.style.cssText = 'width:100%;max-width:420px;border-radius:16px;margin-bottom:1rem'; row.parentNode.insertBefore(v, row.nextSibling);
+        }
         const max = Math.min(imgs.length, 7);
         for (let i = 0; i < max; i++) {
           const wrap = document.createElement('button');
@@ -1323,6 +1376,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
             const m = document.getElementById('main-' + key);
             const b = document.getElementById('bg-' + key);
             if (m) { m.style.opacity = '0'; State.setTimeout(function() { m.src = imgs[i]; m.style.opacity = '1'; }, 200); }
+            cap.textContent = capText(imgs[i]);
             if (b) b.style.backgroundImage = "url('" + imgs[i] + "')";
             row.querySelectorAll('.ch-thumb').forEach(function(t) { t.classList.remove('active'); });
             wrap.classList.add('active');
@@ -1423,6 +1477,8 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       if (nextBtn) nextBtn.classList.remove('visible');
 
       State.letterTyping = true;
+      Letter.skip_ = false;
+      document.getElementById('btn-skip').style.display = '';
       A11y.announce(STRINGS.letter.typing);
 
       let pIdx = 0;
@@ -1431,6 +1487,8 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
         if (pIdx >= Letter.paragraphs.length) {
           if (nextBtn) {
             nextBtn.classList.add('visible');
+            document.getElementById('btn-skip').style.display = 'none';
+            Voice.check();
             A11y.focus(nextBtn);
           }
           if (A11y.srLetter) A11y.srLetter.textContent = Letter.paragraphs.join('. ');
@@ -1442,18 +1500,20 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
         p.className = 'letter-line typing';
         if (body) body.appendChild(p);
         const text = Letter.paragraphs[pIdx];
+        const segs = (window.Intl && Intl.Segmenter) ? Array.from(new Intl.Segmenter('bn', {granularity: 'grapheme'}).segment(text), function(x) { return x.segment; }) : Array.from(text);
         let charIdx = 0;
 
         const typeChar = function() {
           if (!State.letterTyping) return;
-          if (charIdx < text.length) {
-            p.textContent += text[charIdx];
+          if (Letter.skip_) { p.textContent = text; charIdx = segs.length; }
+          if (charIdx < segs.length) {
+            p.textContent += segs[charIdx];
             charIdx++;
             State.setTimeout(typeChar, 28);
           } else {
             p.classList.remove('typing');
             pIdx++;
-            State.setTimeout(typeParagraph, 400);
+            State.setTimeout(typeParagraph, Letter.skip_ ? 0 : 400);
           }
         };
         typeChar();
@@ -1473,7 +1533,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
         img.src = src;
         img.alt = 'Memory photo ' + (i + 1);
         img.className = 'slide-img' + (i === 0 ? ' active' : '');
-        img.loading = 'lazy';
+        img.loading = i < 3 ? 'eager' : 'lazy';
         img.decoding = 'async';
         img.onerror = function() { img.style.display = 'none'; };
         img.addEventListener('click', function() { Fullscreen.open(src); });
@@ -1487,6 +1547,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       const total = State.allImages.length || 1;
       const numEl = document.getElementById('slide-num');
       if (numEl) numEl.textContent = (State.slideshowIndex + 1) + ' / ' + total;
+      const cp = document.getElementById('slide-cap'); if (cp) cp.textContent = capText(State.allImages[State.slideshowIndex]);
     },
     go(n) {
       const slides = document.querySelectorAll('.slide-img');
@@ -1494,6 +1555,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       slides[State.slideshowIndex].classList.remove('active');
       State.slideshowIndex = ((n % slides.length) + slides.length) % slides.length;
       slides[State.slideshowIndex].classList.add('active');
+      [1, 2].forEach(function(k) { slides[(State.slideshowIndex + k) % slides.length].loading = 'eager'; });
       this.updateCounter();
     },
     toggleAuto() {
@@ -1509,7 +1571,8 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
     },
     initSwipe() {
       const area = document.getElementById('slide-area');
-      if (!area) return;
+      if (!area || this._sw) return;
+      this._sw = true;
       let startX = 0, startTime = 0;
       area.addEventListener('touchstart', function(e) { startX = e.touches[0].clientX; startTime = Date.now(); }, { passive: true });
       area.addEventListener('touchend', function(e) {
@@ -1539,7 +1602,14 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       if (months < 0) { years--; months += 12; }
       return { years: years, months: months, days: days, hours: hours, minutes: minutes };
     },
+    extra() {
+      const n = new Date(), m = this.getDuration(CONFIG.marriageDate, n), b = this.getDuration(CONFIG.babyDate, n);
+      const t = function(id, v) { const e = document.getElementById(id); if (e) e.textContent = v; };
+      t('f-marry', '💍 বিয়ের পর: ' + m.years + ' বছর ' + m.months + ' মাস ' + m.days + ' দিন');
+      t('f-baby', '👶 সোনামণির বয়স: ' + (b.years * 12 + b.months) + ' মাস ' + b.days + ' দিন');
+    },
     update() {
+      this.extra();
       const d = this.getDuration(CONFIG.coupleDate, new Date());
       const ids = [
         ['cnt-years', 'f-years', d.years],
@@ -1588,9 +1658,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
           { src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect fill='%230a0a1a' width='192' height='192'/%3E%3Ctext x='96' y='120' font-size='100' text-anchor='middle'%3E💕%3C/text%3E%3C/svg%3E", sizes: "192x192", type: "image/svg+xml" }
         ]
       };
-      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-      const link = document.getElementById('manifest-link');
-      if (link) link.href = URL.createObjectURL(blob);
+      
     }
   };
 
@@ -1598,6 +1666,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
   const App = {
     async init() {
       Manifest.inject();
+      Nav.init();
       SW.register();
       ImgMgr.init();
       Effects.initStars();
@@ -1628,7 +1697,8 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       // FIX: No button — use mouseenter only, remove focus trap for keyboard users
       const noBtn = document.getElementById('btn-no');
       if (noBtn) {
-        noBtn.addEventListener('mouseenter', function() {
+        noBtn.addEventListener('pointerenter', function(e) {
+          if (e.pointerType !== 'mouse') return;
           if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             Questions.runNoButton(this);
           }
@@ -1705,7 +1775,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
           Screens.show('s-final');
           Effects.startFireworks();
           Effects.startHeartRain();
-          Counter.start();
+          Coupons.init(); OW.init();
           AudioMgr.playSuccess();
         });
       }
@@ -1746,6 +1816,12 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
         }
       });
 
+      document.getElementById('btn-card').onclick = function() { Card.make(); };
+      document.getElementById('btn-replay').onclick = function() { State.questionIndex = 0; Screens.show('s-intro'); };
+      document.getElementById('btn-skip').onclick = function() { Letter.skip_ = true; };
+      document.getElementById('btn-voice').onclick = function() { Voice.toggle(); };
+      document.getElementById('tl-back').onclick = function() { Screens.show(State.tlFrom || 's-final'); };
+      Lock.init();
       let resizeTimeout;
       window.addEventListener('resize', function() {
         clearTimeout(resizeTimeout);
@@ -1774,7 +1850,8 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
     },
     showScreen(id) { Screens.show(id); },
     goChapter(key) { Screens.show('s-' + key); },
-    openGallery(key, title) { Gallery.open(key, title); }
+    openGallery(key, title) { Gallery.open(key, title); },
+    openTimeline() { State.tlFrom = State.currentScreen; Screens.show('s-timeline'); }
   };
 
   // ===================== OBSERVERS =====================
@@ -1913,9 +1990,10 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
 
       // Fade out current track
       if (this.currentKey && this.tracks[this.currentKey]) {
-        this._fadeOut(this.tracks[this.currentKey], function() {
-          BgMusic.tracks[BgMusic.currentKey].pause();
-          BgMusic.tracks[BgMusic.currentKey].currentTime = 0;
+        const old = this.tracks[this.currentKey];
+        this._fadeOut(old, function() {
+          old.pause();
+          old.currentTime = 0;
         });
       }
 
@@ -2009,6 +2087,166 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       }
     }
   };
+
+  // ===================== NEW FEATURES =====================
+  const Lock = { init() {
+    const pin = document.getElementById('pin');
+    const go = function() {
+      if (pin.value.trim() === CONFIG.pin) { Screens.show('s-intro'); return; }
+      document.getElementById('pin-err').textContent = 'ভুল হয়েছে 🙈 আবার চেষ্টা করো';
+      pin.style.animation = 'none'; void pin.offsetWidth; pin.style.animation = 'shake .4s';
+    };
+    document.getElementById('pin-go').onclick = go;
+    pin.onkeydown = function(e) { if (e.key === 'Enter') go(); };
+    document.getElementById('lock-hint').textContent = CONFIG.pinHint;
+  } };
+
+  const Quiz = {
+    i: 0, s: 0,
+    q: [
+      {t: 'আমাদের প্রথম কথা হয়েছিল কবে? 💬', o: ['১৫ আগস্ট ২০১৯','২৬ সেপ্টেম্বর ২০১৯','৬ অক্টোবর ২০১৯','২৬ ডিসেম্বর ২০১৯'], a: 1},
+      {t: 'প্রথম দেখা হয়েছিল কবে? 😊', o: ['৬ অক্টোবর ২০১৯','২৬ সেপ্টেম্বর ২০১৯','১৪ নভেম্বর ২০১৯','২৬ ডিসেম্বর ২০১৯'], a: 0},
+      {t: 'প্রপোজ করেছিলাম কবে? 💍', o: ['১৪ ফেব্রুয়ারি ২০২০','২৬ ডিসেম্বর ২০১৯','২৬ সেপ্টেম্বর ২০১৯','৬ অক্টোবর ২০১৯'], a: 1},
+      {t: 'আমাদের বিয়ে কবে হয়েছিল? 👰🤵', o: ['১৪ মে ২০২২','২৬ মে ২০২৩','১৪ মে ২০২৩','১৪ এপ্রিল ২০২৩'], a: 2},
+      {t: 'সোনামণি কখন পৃথিবীতে এসেছে? 👶', o: ['রাত ৮:২০','সকাল ৮:২০','ভোর ৫টা','দুপুর ১২:২০'], a: 1}
+    ],
+    start() { this.i = 0; this.s = 0; Screens.show('s-quiz'); this.show(); },
+    show() {
+      const q = this.q[this.i], o = document.getElementById('qz-o');
+      document.getElementById('qz-c').textContent = 'প্রশ্ন ' + (this.i + 1) + ' / ' + this.q.length;
+      document.getElementById('qz-q').textContent = q.t;
+      document.getElementById('qz-r').textContent = '';
+      o.innerHTML = '';
+      q.o.forEach(function(t, k) { const b = document.createElement('button'); b.className = 'pill'; b.textContent = t; b.onclick = function() { Quiz.pick(k, o); }; o.appendChild(b); });
+    },
+    pick(k, o) {
+      const q = this.q[this.i], ok = k === q.a;
+      [].forEach.call(o.children, function(b, j) { b.disabled = true; if (j === q.a) b.classList.add('ok'); else if (j === k) b.classList.add('bad'); });
+      if (ok) { this.s++; Effects.burstConfetti(); AudioMgr.playChime(); }
+      document.getElementById('qz-r').textContent = ok ? 'একদম ঠিক! 💕' : 'ইশ! সঠিক উত্তর: ' + q.o[q.a] + ' 😘';
+      State.setTimeout(function() { Quiz.i++; if (Quiz.i < Quiz.q.length) Quiz.show(); else Quiz.end(); }, 1600);
+    },
+    end() {
+      document.getElementById('qz-q').textContent = 'তুমি ' + this.s + '/' + this.q.length + ' পেয়েছ! ' + (this.s === this.q.length ? '👑 আমার রানী!' : 'তবে ভালোবাসায় ১০০/১০০ 😘');
+      document.getElementById('qz-r').textContent = '';
+      const o = document.getElementById('qz-o'); o.innerHTML = '';
+      const b = document.createElement('button'); b.className = 'btn-ch-next'; b.textContent = 'স্মৃতির পথে যাই ➡️';
+      b.onclick = function() { Screens.show('s-chat'); Chapters.init(); };
+      o.appendChild(b);
+    }
+  };
+
+  const Coupons = { init() {
+    const c = document.getElementById('cps'); c.innerHTML = '';
+    CONFIG.coupons.forEach(function(t) {
+      const d = document.createElement('div'); d.className = 'cp'; d.textContent = t;
+      const cv = document.createElement('canvas'); cv.width = 200; cv.height = 90;
+      const x = cv.getContext('2d'), g = x.createLinearGradient(0, 0, 200, 90);
+      g.addColorStop(0, '#c084fc'); g.addColorStop(1, '#ff6b9d'); x.fillStyle = g; x.fillRect(0, 0, 200, 90);
+      x.fillStyle = '#fff'; x.font = '14px "Hind Siliguri",sans-serif'; x.textAlign = 'center'; x.fillText('ঘষে দেখো ✨', 100, 50);
+      let down = false;
+      const sc = function(e) { if (!down) return; const r = cv.getBoundingClientRect(); x.globalCompositeOperation = 'destination-out'; x.beginPath(); x.arc(e.clientX - r.left, e.clientY - r.top, 16, 0, 7); x.fill(); };
+      cv.onpointerdown = function(e) { down = true; sc(e); }; cv.onpointermove = sc; cv.onpointerup = function() { down = false; };
+      d.appendChild(cv); c.appendChild(d);
+    });
+  } };
+
+  const OW = {
+    open(e, t) { document.getElementById('ow-e').textContent = e; document.getElementById('ow-t').textContent = t; document.getElementById('ow').classList.add('show'); },
+    init() {
+      const b = document.getElementById('ow-btns'); b.innerHTML = '';
+      CONFIG.openWhen.forEach(function(l) { const x = document.createElement('button'); x.className = 'sm'; x.textContent = '💌 ' + l.title; x.onclick = function() { OW.open('💌', l.text); }; b.appendChild(x); });
+      let n = 0; const h = document.querySelector('.final-hearts');
+      h.style.cursor = 'pointer'; h.onclick = function() { if (++n === 7) { n = 0; OW.open('🥚', CONFIG.secret); } };
+    }
+  };
+
+  const Game = {
+    start() {
+      const g = document.getElementById('gm'); g.innerHTML = '';
+      this.m = 0; this.f = []; this.done = 0;
+      const im = State.allImages.slice(0, 6), it = im.length ? im : ['❤️','💕','🌹','✨','🎂','🎁'];
+      this.n = it.length; this.img = im.length > 0; this.info();
+      it.concat(it).sort(function() { return Math.random() - 0.5; }).forEach(function(v) {
+        const b = document.createElement('button'); b.className = 'gc'; b.dataset.v = v; b.setAttribute('aria-label', 'কার্ড'); b.textContent = '❓';
+        b.onclick = function() { Game.flip(b); }; g.appendChild(b);
+      });
+    },
+    info(w) { document.getElementById('gm-i').textContent = w ? '🎉 জিতে গেছ! মোট চাল: ' + this.m : 'চাল: ' + this.m; },
+    flip(b) {
+      if (b.dataset.open || this.f.length > 1) return;
+      b.dataset.open = 1;
+      if (this.img) { b.textContent = ''; const i = document.createElement('img'); i.src = b.dataset.v; i.alt = ''; b.appendChild(i); } else b.textContent = b.dataset.v;
+      this.f.push(b);
+      if (this.f.length < 2) return;
+      this.m++; const a = this.f[0], c = this.f[1];
+      if (a.dataset.v === c.dataset.v) { this.f = []; if (++this.done === this.n) { this.info(true); Effects.burstConfetti(); } else this.info(); }
+      else { this.info(); State.setTimeout(function() { [a, c].forEach(function(x) { delete x.dataset.open; x.textContent = '❓'; }); Game.f = []; }, 800); }
+    }
+  };
+
+  const Timeline = { build() {
+    const t = document.getElementById('tl'); t.innerHTML = '';
+    CONFIG.chapters.forEach(function(k) {
+      const e = document.getElementById('s-' + k), b = document.createElement('button');
+      b.className = 'pill'; b.style.cssText = 'display:block;width:100%;text-align:left';
+      b.innerHTML = '<small style="color:#ff9dc8"></small><br><b></b>';
+      b.children[0].textContent = e.querySelector('.ch-date').textContent;
+      b.children[2].textContent = e.querySelector('.ch-title').textContent;
+      b.onclick = function() { Screens.show('s-' + k); }; t.appendChild(b);
+    });
+  } };
+
+  const Nav = {
+    init() {
+      const n = document.getElementById('ch-nav');
+      CONFIG.chapters.forEach(function(k, i) {
+        const d = document.createElement('button'); d.className = 'dot'; d.id = 'dot-' + k; d.setAttribute('aria-label', 'স্মৃতি ' + (i + 1));
+        d.onclick = function() { Screens.show('s-' + k); }; n.appendChild(d);
+      });
+      const t = document.createElement('button'); t.className = 'sm'; t.textContent = '📅'; t.setAttribute('aria-label', 'টাইমলাইন'); t.onclick = function() { App.openTimeline(); }; n.appendChild(t);
+    },
+    update(id) {
+      const k = id.slice(2);
+      document.getElementById('ch-nav').classList.toggle('show', CONFIG.chapters.indexOf(k) > -1);
+      CONFIG.chapters.forEach(function(c) { document.getElementById('dot-' + c).classList.toggle('on', c === k); });
+    }
+  };
+
+  const Voice = {
+    a: null,
+    check() {
+      const b = document.getElementById('btn-voice');
+      if (this.a) { b.style.display = ''; return; }
+      const a = new Audio(CONFIG.voice);
+      a.onloadedmetadata = function() { b.style.display = ''; };
+      a.onended = function() { if (Voice.was) BgMusic.play(); };
+      this.a = a;
+    },
+    toggle() {
+      const a = this.a; if (!a) return;
+      if (a.paused) { this.was = BgMusic.playing; BgMusic.pause(); a.play(); } else a.pause();
+    }
+  };
+
+  const Card = { make() {
+    const c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
+    const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 1080, 1350);
+    g.addColorStop(0, '#0f0c29'); g.addColorStop(1, '#5b2a86'); x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
+    const done = function() {
+      const d = Counter.getDuration(CONFIG.coupleDate, new Date());
+      x.textAlign = 'center'; x.fillStyle = '#fff'; x.font = 'bold 84px "Hind Siliguri",sans-serif'; x.fillText('Forever Us ❤️', 540, 1000);
+      x.font = '44px "Hind Siliguri",sans-serif'; x.fillText('একসাথে ' + d.years + ' বছর ' + d.months + ' মাস ' + d.days + ' দিন', 540, 1090);
+      x.fillStyle = '#ffd700'; x.fillText('তোমাকে ভালোবাসি — চিরকাল 💕', 540, 1180);
+      try { const a = document.createElement('a'); a.download = 'forever-us.png'; a.href = c.toDataURL('image/png'); a.click(); } catch (e) { A11y.announce('সেভ করা যায়নি'); }
+    };
+    const fam = State.manifest.family || [], src = (fam.length ? fam : State.allImages)[0];
+    if (!src) return done();
+    const im = new Image();
+    im.onload = function() { const s = Math.max(900 / im.width, 780 / im.height), w = im.width * s, h = im.height * s;
+      x.save(); x.beginPath(); x.roundRect(90, 90, 900, 780, 40); x.clip(); x.drawImage(im, 90 + (900 - w) / 2, 90 + (780 - h) / 2, w, h); x.restore(); done(); };
+    im.onerror = done; im.src = src;
+  } };
 
   // ===================== EXPOSE TO GLOBAL =====================
   // Inline onclick handlers need global access to App
