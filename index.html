@@ -284,6 +284,12 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
 #ch-nav{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:1100;display:none;gap:.4rem;align-items:center}
 #ch-nav.show{display:flex}.dot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.3);border:0;padding:0;cursor:pointer}.dot.on{background:var(--color-primary)}
 #ow{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:5000;align-items:center;justify-content:center;padding:1rem}#ow.show{display:flex}
+
+.screen{height:100vh;height:100dvh}
+.screen>*{flex-shrink:0}
+.screen:not(#s-gallery):not(#s-loading)::after{content:"";flex:0 0 calc(4.5rem + env(safe-area-inset-bottom,0px))}
+.chapter-content{min-height:100vh;min-height:100dvh}
+#ch-nav{background:rgba(5,5,16,.75);backdrop-filter:blur(8px);padding:.25rem .8rem;border-radius:50px}
 </style>
 </head>
 <body>
@@ -334,7 +340,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
   <div class="q-card">
     <div class="q-badge" id="q-badge">💭 একটু জিজ্ঞেস করি</div>
     <div class="q-img-box" id="q-img-box">
-      <img src="" id="q-img" class="q-img" alt="" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('empty')">
+      <img id="q-img" class="q-img" alt="" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('empty')">
     </div>
     <div class="q-counter" id="q-counter">প্রশ্ন ১ / ২০</div>
     <h2 class="q-text" id="q-text"></h2>
@@ -349,7 +355,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
 <div id="popup" role="dialog" aria-modal="true" aria-labelledby="popup-quote" aria-hidden="true">
   <div class="popup-card">
     <div class="popup-img-box" id="popup-img-box">
-      <img src="" id="popup-img" class="popup-img" alt="" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('empty')">
+      <img id="popup-img" class="popup-img" alt="" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('empty')">
     </div>
     <div class="popup-emoji" id="popup-emoji" aria-hidden="true">💕</div>
     <p class="popup-quote" id="popup-quote"></p>
@@ -364,7 +370,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
     <div class="ch-date">📅 ২৬ সেপ্টেম্বর ২০১৯</div>
     <h2 class="ch-title">First Chat ❤️</h2>
     <p class="ch-desc">সেদিন থেকেই শুরু হয়েছিল আমাদের গল্প। একটা ছোট্ট কথোপকথন যা আজ এত বড় হয়েছে!</p>
-    <div class="ch-photo-frame"><div class="ch-photo-inner"><img class="ch-photo-img" id="main-chat" src="" alt="First Chat" loading="lazy" decoding="async" onerror="this.style.opacity='0'"></div></div>
+    <div class="ch-photo-frame"><div class="ch-photo-inner"><img class="ch-photo-img" id="main-chat" alt="First Chat" loading="lazy" decoding="async" onerror="this.style.opacity='0'"></div></div>
     <div class="ch-thumbs" id="thumbs-chat"></div>
     <div class="ch-btns">
       <button class="btn-see-all" onclick="App.openGallery('chat','First Chat ❤️')">📸 সব ছবি</button>
@@ -380,7 +386,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
     <div class="ch-date">📅 ০৬ অক্টোবর ২০১৯</div>
     <h2 class="ch-title">First Meet 😊</h2>
     <p class="ch-desc">প্রথমবার তোমাকে দেখেছিলাম। সেই মুহূর্তটা আজও মনে আছে, চিরকাল মনে থাকবে!</p>
-    <div class="ch-photo-frame"><div class="ch-photo-inner"><img class="ch-photo-img" id="main-meet" src="" alt="First Meet" loading="lazy" decoding="async" onerror="this.style.opacity='0'"></div></div>
+    <div class="ch-photo-frame"><div class="ch-photo-inner"><img class="ch-photo-img" id="main-meet" alt="First Meet" loading="lazy" decoding="async" onerror="this.style.opacity='0'"></div></div>
     <div class="ch-thumbs" id="thumbs-meet"></div>
     <div class="ch-btns">
       <button class="btn-see-all" onclick="App.openGallery('meet','First Meet 😊')">📸 সব ছবি</button>
@@ -396,7 +402,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
     <div class="ch-date">📅 ২৬ ডিসেম্বর ২০১৯</div>
     <h2 class="ch-title">First Picture 📷</h2>
     <p class="ch-desc">আমাদের প্রথম ছবি! এই ছবিটা আমার কাছে সোনার চেয়েও দামি!</p>
-    <div class="ch-photo-frame"><div class="ch-photo-inner"><img class="ch-photo-img" id="main-picture" src="" alt="First Picture" loading="lazy" decoding="async" onerror="this.style.opacity='0'"></div></div>
+    <div class="ch-photo-frame"><div class="ch-photo-inner"><img class="ch-photo-img" id="main-picture" alt="First Picture" loading="lazy" decoding="async" onerror="this.style.opacity='0'"></div></div>
     <div class="ch-thumbs" id="thumbs-picture"></div>
     <div class="ch-btns">
       <button class="btn-see-all" onclick="App.openGallery('picture','First Picture 📷')">📸 সব ছবি</button>
@@ -412,7 +418,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
     <div class="ch-date">📅 ২৬ ডিসেম্বর ২০১৯</div>
     <h2 class="ch-title">Proposal 💍</h2>
     <p class="ch-desc">সেদিন তোমাকে জিজ্ঞেস করেছিলাম — তুমি কি আমার হবে? আর তুমি হ্যাঁ বলেছিলে!</p>
-    <div class="ch-photo-frame"><div class="ch-photo-inner"><img class="ch-photo-img" id="main-proposal" src="" alt="Proposal" loading="lazy" decoding="async" onerror="this.style.opacity='0'"></div></div>
+    <div class="ch-photo-frame"><div class="ch-photo-inner"><img class="ch-photo-img" id="main-proposal" alt="Proposal" loading="lazy" decoding="async" onerror="this.style.opacity='0'"></div></div>
     <div class="ch-thumbs" id="thumbs-proposal"></div>
     <div class="ch-btns">
       <button class="btn-see-all" onclick="App.openGallery('proposal','Proposal 💍')">📸 সব ছবি</button>
@@ -428,7 +434,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
     <div class="ch-date">📅 ১৪ মে ২০২৩</div>
     <h2 class="ch-title">Marriage 👰🤵</h2>
     <p class="ch-desc">জীবনের সেরা দিন! তুমি আমার হলে, আমি তোমার হলাম — চিরকালের জন্য!</p>
-    <div class="ch-photo-frame"><div class="ch-photo-inner"><img class="ch-photo-img" id="main-marriage" src="" alt="Marriage" loading="lazy" decoding="async" onerror="this.style.opacity='0'"></div></div>
+    <div class="ch-photo-frame"><div class="ch-photo-inner"><img class="ch-photo-img" id="main-marriage" alt="Marriage" loading="lazy" decoding="async" onerror="this.style.opacity='0'"></div></div>
     <div class="ch-thumbs" id="thumbs-marriage"></div>
     <div class="ch-btns">
       <button class="btn-see-all" onclick="App.openGallery('marriage','Marriage 👰🤵')">📸 সব ছবি</button>
@@ -444,7 +450,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
     <div class="ch-date">📅 ২৮ জুন ২০২৫ · ভোর ৫টা</div>
     <h2 class="ch-title">Baby Coming 🤰</h2>
     <p class="ch-desc">ভোরের সেই মুহূর্তে জানলাম — আমরা তিনজন হতে চলেছি!</p>
-    <div class="ch-photo-frame"><div class="ch-photo-inner"><img class="ch-photo-img" id="main-baby-coming" src="" alt="Baby Coming" loading="lazy" decoding="async" onerror="this.style.opacity='0'"></div></div>
+    <div class="ch-photo-frame"><div class="ch-photo-inner"><img class="ch-photo-img" id="main-baby-coming" alt="Baby Coming" loading="lazy" decoding="async" onerror="this.style.opacity='0'"></div></div>
     <div class="ch-thumbs" id="thumbs-baby-coming"></div>
     <div class="ch-btns">
       <button class="btn-see-all" onclick="App.openGallery('baby-coming','Baby Coming 🤰')">📸 সব ছবি</button>
@@ -460,7 +466,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
     <div class="ch-date">📅 ২৬ ফেব্রুয়ারি ২০২৬ · সকাল ৮:২০</div>
     <h2 class="ch-title">Baby Born 👶</h2>
     <p class="ch-desc">আমাদের ছোট্ট ফেরেশতা পৃথিবীতে এলো! তুমি পৃথিবীর সেরা মা!</p>
-    <div class="ch-photo-frame"><div class="ch-photo-inner"><img class="ch-photo-img" id="main-baby-born" src="" alt="Baby Born" loading="lazy" decoding="async" onerror="this.style.opacity='0'"></div></div>
+    <div class="ch-photo-frame"><div class="ch-photo-inner"><img class="ch-photo-img" id="main-baby-born" alt="Baby Born" loading="lazy" decoding="async" onerror="this.style.opacity='0'"></div></div>
     <div class="ch-thumbs" id="thumbs-baby-born"></div>
     <div class="ch-btns">
       <button class="btn-see-all" onclick="App.openGallery('baby-born','Baby Born 👶')">📸 সব ছবি</button>
@@ -483,7 +489,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       <div class="counter-box"><div class="counter-num" id="cnt-hours">0</div><div class="counter-label">ঘণ্টা</div></div>
       <div class="counter-box"><div class="counter-num" id="cnt-mins">0</div><div class="counter-label">মিনিট</div></div>
     </div>
-    <div class="ch-photo-frame"><div class="ch-photo-inner"><img class="ch-photo-img" id="main-family" src="" alt="Family" loading="lazy" decoding="async" onerror="this.style.opacity='0'"></div></div>
+    <div class="ch-photo-frame"><div class="ch-photo-inner"><img class="ch-photo-img" id="main-family" alt="Family" loading="lazy" decoding="async" onerror="this.style.opacity='0'"></div></div>
     <div class="ch-thumbs" id="thumbs-family"></div>
     <div class="ch-btns">
       <button class="btn-see-all" onclick="App.openGallery('family','Happy Family ❤️')">📸 সব ছবি</button>
@@ -502,7 +508,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
 
 <div id="fs" role="dialog" aria-modal="true" aria-label="Fullscreen image" aria-hidden="true">
   <button id="fs-close" aria-label="Close fullscreen">✕</button>
-  <img src="" id="fs-img" alt="Fullscreen view">
+  <img id="fs-img" alt="Fullscreen view">
 </div>
 
 <section class="screen" id="s-letter" role="article" aria-label="Love Letter" aria-hidden="true">
@@ -1345,7 +1351,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
         if (!imgs.length) return;
 
         const main = document.getElementById('main-' + key);
-        if (main) { main.src = imgs[0]; main.alt = key + ' memory'; }
+        if (main) { main.style.opacity = '1'; main.src = imgs[0]; main.alt = key + ' memory'; }
 
         const bg = document.getElementById('bg-' + key);
         if (bg) bg.style.backgroundImage = "url('" + imgs[0] + "')";
