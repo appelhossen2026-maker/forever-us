@@ -291,6 +291,10 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
 .chapter-content{min-height:100vh;min-height:100dvh}
 #ch-nav{background:rgba(5,5,16,.75);backdrop-filter:blur(8px);padding:.25rem .8rem;border-radius:50px}
 #s-final,#s-intro{position:fixed;overflow-x:hidden;overflow-y:auto}
+#s-videos{background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);text-align:center;align-items:center;justify-content:flex-start;padding:1.5rem 1rem}
+.vcard{width:100%;margin-bottom:1.2rem}.vcard video{width:100%;max-height:60vh;border-radius:16px;background:#000}
+.vid-skip{position:sticky;bottom:calc(1rem + env(safe-area-inset-bottom,0px));align-self:flex-start;width:calc(100% - 6.5rem);max-width:340px;margin:1rem 0 0 .5rem;padding:.9rem 1rem;border:0;border-radius:50px;font-family:var(--font-body);font-size:1rem;font-weight:600;color:#fff;cursor:pointer;background:linear-gradient(135deg,#ff6b9d,#c084fc);box-shadow:0 0 24px rgba(255,107,157,.6);z-index:5}
+@media(min-width:600px){.vid-skip{align-self:center;width:auto;padding:.9rem 2rem}}
 </style>
 </head>
 <body>
@@ -314,7 +318,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
 <main id="main-content">
 <section class="screen active" id="s-loading" role="status" aria-label="Loading" aria-live="polite">
   <div class="loading-logo" aria-hidden="true">💕</div>
-  <div class="loading-title" id="loading-title">তোমার জন্য তৈরি হচ্ছে...</div>
+  <div class="loading-title" id="loading-title">খুশির জন্য তৈরি হচ্ছে...</div>
   <div class="loading-bar-wrap"><div class="loading-bar" id="loading-bar"></div></div>
   <div class="loading-text" id="loading-text">LOADING</div>
   <div class="loading-status" id="loading-status" aria-live="polite"></div>
@@ -322,9 +326,9 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
 
 <section class="screen" id="s-intro" role="banner" aria-label="Welcome" aria-hidden="true">
   <div class="intro-particles" id="particles" aria-hidden="true"></div>
-  <div class="intro-badge" id="intro-badge">✨ তোমার জন্য একটা বিশেষ উপহার</div>
-  <h1 class="intro-title" id="intro-title">তোমার জন্য</h1>
-  <p class="intro-sub" id="intro-sub">আমার সবচেয়ে প্রিয় মানুষটিকে</p>
+  <div class="intro-badge" id="intro-badge">✨ খুশির জন্য একটা বিশেষ উপহার</div>
+  <h1 class="intro-title" id="intro-title">খুশির জন্য</h1>
+  <p class="intro-sub" id="intro-sub">আমার সবচেয়ে প্রিয় মানুষ, মোছা. সানজিদা খাতুন (খুশি)-কে</p>
   <div class="intro-box" id="intro-box">
     আজ একটু অন্যরকম একটা যাত্রায় তোমাকে নিয়ে যেতে চাই...<br>
     কিছু প্রশ্ন, কিছু স্মৃতি, আর অনেক ভালোবাসা! 🌹
@@ -482,7 +486,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
     <div class="ch-step">স্মৃতি · ৮ / ৮</div>
     <div class="ch-date">📅 আজকের দিন ❤️</div>
     <h2 class="ch-title">Today's Happy Family ❤️</h2>
-    <p class="ch-desc">তুমি, আমি আর আমাদের সোনামণি — এই পরিবারটাই আমার পৃথিবী!</p>
+    <p class="ch-desc">খুশি, আমি আর আমাদের আয়াশ (মোঃ আরিয়ান হোসেন আয়াশ) — এই পরিবারটাই আমার পৃথিবী!</p>
     <div class="rel-counter" role="timer" aria-label="Time together" aria-live="off">
       <div class="counter-box"><div class="counter-num" id="cnt-years">0</div><div class="counter-label">বছর</div></div>
       <div class="counter-box"><div class="counter-num" id="cnt-months">0</div><div class="counter-label">মাস</div></div>
@@ -514,10 +518,10 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
 
 <section class="screen" id="s-letter" role="article" aria-label="Love Letter" aria-hidden="true">
   <div class="letter-wrap" style="padding:2rem 1.5rem">
-    <h2 class="letter-heading" id="letter-heading">তোমার জন্য একটা চিঠি 💌</h2>
+    <h2 class="letter-heading" id="letter-heading">খুশি, তোমার জন্য একটা চিঠি 💌</h2>
     <div id="sr-letter" class="sr-only" aria-live="polite" aria-atomic="true"></div>
     <div class="letter-paper" aria-hidden="true">
-      <div class="letter-dear" id="letter-dear">আমার সবচেয়ে প্রিয়,</div>
+      <div class="letter-dear" id="letter-dear">আমার সবচেয়ে প্রিয় খুশি,</div>
       <div class="letter-body" id="letter-body"></div>
       <div class="letter-sign"><div class="letter-sign-text" id="letter-sign-text">— তোমার সবচেয়ে প্রিয় মানুষ 🌹</div></div>
     </div>
@@ -542,8 +546,8 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
 
 <section class="screen" id="s-final" role="contentinfo" aria-label="Final Surprise" aria-hidden="true">
   <div class="final-emoji" aria-hidden="true">🎊</div>
-  <h2 class="final-title" id="final-title">জন্মদিনের শুভেচ্ছা!</h2>
-  <p class="final-msg" id="final-msg">তুমি আমার জীবনের সেরা উপহার। তোমাকে ভালোবাসি — আজ, কাল, চিরকাল! ❤️</p>
+  <h2 class="final-title" id="final-title">জন্মদিনের শুভেচ্ছা, খুশি!</h2>
+  <p class="final-msg" id="final-msg">খুশি, তুমি আমার জীবনের সেরা উপহার। তোমাকে ভালোবাসি — আজ, কাল, চিরকাল! ❤️</p>
   <div class="final-counter" role="timer" aria-label="Time together" aria-live="off">
     <div class="final-counter-title" id="final-counter-title">আমরা একসাথে আছি</div>
     <div class="final-counter-nums">
@@ -561,9 +565,10 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
   <div style="position:relative;z-index:1;margin-top:1rem"><button class="sm" id="btn-card">🖼️ কার্ড সেভ করো</button><button class="sm" onclick="App.showScreen('s-game')">🧩 গেম</button><button class="sm" onclick="App.openTimeline()">📅 টাইমলাইন</button><button class="sm" id="btn-replay">🔁 আবার দেখো</button><button class="btn-share" id="btn-share">📤 শেয়ার করো</button></div>
 </section>
 
-<section class="screen" id="s-lock" aria-hidden="true"><div style="font-size:3rem">🔐</div><h2 class="ch-title">শুধু তোমার জন্য</h2><p class="ch-desc" id="lock-hint"></p><input id="pin" class="pill" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="PIN" style="text-align:center;font-size:1.4rem;letter-spacing:.5rem;width:200px"><button class="btn-start" id="pin-go" style="animation:none;margin-top:1rem">খোলো 💕</button><p id="pin-err" style="color:#ff9dc8;min-height:1.5em;margin-top:.5rem"></p></section>
+<section class="screen" id="s-lock" aria-hidden="true"><div style="font-size:3rem">🔐</div><h2 class="ch-title">শুধু খুশির জন্য 💕</h2><p class="ch-desc" id="lock-hint"></p><input id="pin" class="pill" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="PIN" style="text-align:center;font-size:1.4rem;letter-spacing:.5rem;width:200px"><button class="btn-start" id="pin-go" style="animation:none;margin-top:1rem">খোলো 💕</button><p id="pin-err" style="color:#ff9dc8;min-height:1.5em;margin-top:.5rem"></p></section>
 <section class="screen" id="s-quiz" aria-hidden="true"><div class="q-card"><div class="q-badge">🧠 কুইজ টাইম</div><div class="q-counter" id="qz-c"></div><h2 class="q-text" id="qz-q"></h2><div id="qz-o"></div><p id="qz-r" style="min-height:3em;margin-top:1rem"></p></div></section>
 <section class="screen" id="s-game" aria-hidden="true"><h2 class="ch-title">🧩 স্মৃতি মেলাও</h2><p class="ch-desc" id="gm-i"></p><div class="g" id="gm"></div><button class="sm" onclick="App.showScreen('s-final')">⬅️ ফিরে যাও</button></section>
+<section class="screen" id="s-videos" aria-hidden="true"><h2 class="ch-title" id="vid-title" style="margin-top:1rem"></h2><p class="ch-desc" id="vid-sub"></p><div id="vid-list" style="width:100%;max-width:420px"></div><button class="vid-skip" id="btn-skip-videos">🎁 ভিডিও বাদ দিয়ে মূল সারপ্রাইজে যাও</button></section>
 <section class="screen" id="s-timeline" aria-hidden="true"><h2 class="ch-title">📅 আমাদের টাইমলাইন</h2><div id="tl" style="max-width:420px;width:100%"></div><button class="sm" id="tl-back">⬅️ ফিরে যাও</button></section>
 </main>
 
@@ -577,7 +582,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
   // ===================== STRINGS CONFIG =====================
   const STRINGS = {
     loading: {
-      title: "তোমার জন্য তৈরি হচ্ছে...",
+      title: "খুশির জন্য তৈরি হচ্ছে...",
       ready: "তৈরি! 💕",
       noImages: "ছবি ছাড়া চলবে...",
       loadingImages: "টি ছবি লোড হচ্ছে...",
@@ -586,9 +591,9 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       loading: "ছবি লোড হচ্ছে..."
     },
     intro: {
-      badge: "✨ তোমার জন্য একটা বিশেষ উপহার",
-      title: "তোমার জন্য",
-      subtitle: "আমার সবচেয়ে প্রিয় মানুষটিকে",
+      badge: "✨ খুশির জন্য একটা বিশেষ উপহার",
+      title: "খুশির জন্য",
+      subtitle: "আমার সবচেয়ে প্রিয় মানুষ, মোছা. সানজিদা খাতুন (খুশি)-কে",
       box: "আজ একটু অন্যরকম একটা যাত্রায় তোমাকে নিয়ে যেতে চাই...<br>কিছু প্রশ্ন, কিছু স্মৃতি, আর অনেক ভালোবাসা! 🌹",
       startBtn: "শুরু করা যাক ✨"
     },
@@ -623,16 +628,16 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       surprise: "🎊 Surprise"
     },
     letter: {
-      heading: "তোমার জন্য একটা চিঠি 💌",
-      dear: "আমার সবচেয়ে প্রিয়,",
+      heading: "খুশি, তোমার জন্য একটা চিঠি 💌",
+      dear: "আমার সবচেয়ে প্রিয় খুশি,",
       sign: "— তোমার সবচেয়ে প্রিয় মানুষ 🌹",
       next: "আমাদের সব স্মৃতি দেখো 📸",
       typing: "একটা চিঠি লেখা হচ্ছে...",
       done: "চিঠি লেখা শেষ। পরবর্তী বোতামে যেতে ট্যাব চাপুন।"
     },
     final: {
-      title: "জন্মদিনের শুভেচ্ছা!",
-      msg: "তুমি আমার জীবনের সেরা উপহার। তোমাকে ভালোবাসি — আজ, কাল, চিরকাল! ❤️",
+      title: "জন্মদিনের শুভেচ্ছা, খুশি!",
+      msg: "খুশি, তুমি আমার জীবনের সেরা উপহার। তোমাকে ভালোবাসি — আজ, কাল, চিরকাল! ❤️",
       counterTitle: "আমরা একসাথে আছি",
       share: "📤 শেয়ার করো",
       shareText: "একটা বিশেষ সারপ্রাইজ তোমার জন্য!",
@@ -654,11 +659,13 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
     babyDate: new Date('2026-02-26T08:20:00'),
     pin: '2609', pinHint: 'হিন্ট: আমাদের প্রথম কথার দিন + মাস (DDMM)', // pin: '' দিলে লক বন্ধ
     voice: 'music/voice.mp3',
+    videoTitle: '🎬 ক্যাসি বাবুর ভিডিও',
+    videoSub: 'সময় থাকলে দেখো 💕 না চাইলে নিচের বাটনে চাপলেই মূল সারপ্রাইজে চলে যাবে',
     coupons: ['🍽️ এক বেলা রান্না আমার তরফ থেকে','🎬 তোমার পছন্দের মুভি ডেট','💆 ১ ঘণ্টার রিল্যাক্সিং ম্যাসাজ'],
     openWhen: [
       {title:'যখন মন খারাপ', text:'জানি আজ দিনটা ভালো যাচ্ছে না। একটু নিঃশ্বাস নাও। আমি আছি, সবসময় তোমার পাশে। সব ঠিক হয়ে যাবে, আর আমি তোমার হাত ছাড়ব না। 💕'},
       {title:'যখন আমাকে মিস করছ', text:'আমিও তোমাকে মিস করছি, হয়তো এই মুহূর্তেই! চোখ বন্ধ করে আমাদের প্রথম দেখার কথা ভাবো। খুব তাড়াতাড়ি তোমার কাছে ফিরছি। ❤️'},
-      {title:'যখন একটু হাসতে চাও', text:'ভাবো তো, আমাদের সোনামণি যখন প্রথম তোমার দিকে তাকিয়েছিল! হাসো, কারণ তোমার হাসিই আমার ওষুধ। 😄'}
+      {title:'যখন একটু হাসতে চাও', text:'ভাবো তো, আমাদের আয়াশ যখন প্রথম তোমার দিকে তাকিয়েছিল! হাসো, কারণ তোমার হাসিই আমার ওষুধ। 😄'}
     ],
     secret: 'তুমি গোপন বার্তাটা খুঁজে পেয়েছ! 🥰\nআমার সবচেয়ে বড় সারপ্রাইজ হলো তুমি। প্রতিদিন, নতুন করে। ভালোবাসি!',
     marriageDate: new Date('2023-05-14T00:00:00'),
@@ -1181,7 +1188,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       "তুমি কি মনে করো আমাদের বিয়েটা সেরা সিদ্ধান্ত ছিল? 💍",
       "তুমি কি বিশ্বাস করো আমি সারাজীবন তোমার পাশে থাকব? 🤝",
       "তুমি কি জানো তুমি আমার সবচেয়ে বড় শক্তি? 💪",
-      "তুমি কি মনে করো আমাদের বাচ্চাটা তোমার মতোই সুন্দর? 👶",
+      "তুমি কি মনে করো আমাদের আয়াশ তোমার মতোই সুন্দর? 👶",
       "তুমি কি জানো তোমাকে মা হতে দেখে আমি কতটা গর্বিত? 🤰",
       "তুমি কি মনে করো আমাদের ছোট্ট সংসারটা স্বর্গের মতো? 🏡",
       "তুমি কি জানো তোমার হাসি দেখলে আমার সব কষ্ট দূর হয়ে যায়? 😍",
@@ -1204,7 +1211,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       ["💍","এই কথাটা শুনে হৃদয় ভরে গেল! তুমিই আমার সেরা!"],
       ["🤝","তোমার বিশ্বাসই আমার দায়িত্ব! কখনো ভাঙব না!"],
       ["💪","তুমি জানো বলেই আমি প্রতিদিন শক্তিশালী হই!"],
-      ["👶","একদম ঠিক! আমাদের বাচ্চা তোমার মতোই সেরা!"],
+      ["👶","একদম ঠিক! আমাদের আয়াশ তোমার মতোই সেরা!"],
       ["🥰","তুমি পৃথিবীর সেরা মা! আমি সত্যিই অনেক lucky!"],
       ["🏡","তোমার সাথে যেকোনো জায়গাই স্বর্গ!"],
       ["😊","সবসময় হাসো! তোমার হাসিই আমার ওষুধ!"],
@@ -1461,8 +1468,8 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
     paragraphs: [
       "২৬ সেপ্টেম্বর ২০১৯ — সেদিন তোমার সাথে প্রথম কথা হয়েছিল। তখন কি জানতাম যে সেই একটা ছোট্ট কথোপকথন আমার পুরো জীবনটাকে বদলে দেবে? না, জানতাম না। কিন্তু আল্লাহ জানতেন — তাই তিনি আমাদের পথ এক করে দিয়েছিলেন।",
       "তুমি শুধু আমার ভালোবাসার মানুষ নও — তুমি আমার সব। তোমার হাসি দেখলে মনে হয় পৃথিবীতে আর কোনো কষ্ট নেই। তোমার চোখে দেখি নিজের সবচেয়ে ভালো সংস্করণ। তুমি না থাকলে আমি অর্ধেক।",
-      "তোমাকে মা হতে দেখেছি — সেই মুহূর্তটা আমার জীবনের সবচেয়ে সুন্দর স্মৃতি। তুমি এত ভালো মা, এত ভালো মানুষ — মাঝে মাঝে ভাবি আমি কোন ভাগ্যে তোমাকে পেয়েছি। আমাদের ছোট্ট সোনামণি কত lucky তোমার মতো মা পেয়েছে!",
-      "আজ তোমার জন্মদিনে একটাই কথা বলতে চাই — তুমি আছো বলেই আমার পৃথিবীটা এত রঙিন, এত সুন্দর, এত পূর্ণ। তোমাকে ভালোবাসি — গতকাল যতটুকু, আজ তার চেয়ে বেশি, আর আগামীকাল আরও বেশি। চিরকাল। ♾️"
+      "তোমাকে মা হতে দেখেছি — সেই মুহূর্তটা আমার জীবনের সবচেয়ে সুন্দর স্মৃতি। তুমি এত ভালো মা, এত ভালো মানুষ — মাঝে মাঝে ভাবি আমি কোন ভাগ্যে তোমাকে পেয়েছি। আমাদের ছোট্ট আয়াশ সোনা কত ভাগ্যবান তোমার মতো মা পেয়েছে!",
+      "আজ তোমার জন্মদিনে একটাই কথা বলতে চাই, খুশি — তুমি আছো বলেই আমার পৃথিবীটা এত রঙিন, এত সুন্দর, এত পূর্ণ। তোমাকে ভালোবাসি — গতকাল যতটুকু, আজ তার চেয়ে বেশি, আর আগামীকাল আরও বেশি। চিরকাল। ♾️"
     ],
 
     type() {
@@ -1613,7 +1620,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       const n = new Date(), m = this.getDuration(CONFIG.marriageDate, n), b = this.getDuration(CONFIG.babyDate, n);
       const t = function(id, v) { const e = document.getElementById(id); if (e) e.textContent = v; };
       t('f-marry', '💍 বিয়ের পর: ' + m.years + ' বছর ' + m.months + ' মাস ' + m.days + ' দিন');
-      t('f-baby', '👶 সোনামণির বয়স: ' + (b.years * 12 + b.months) + ' মাস ' + b.days + ' দিন');
+      t('f-baby', '👶 আয়াশের বয়স: ' + (b.years * 12 + b.months) + ' মাস ' + b.days + ' দিন');
     },
     update() {
       this.extra();
@@ -1824,10 +1831,12 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       });
 
       document.getElementById('btn-card').onclick = function() { Card.make(); };
-      document.getElementById('btn-replay').onclick = function() { State.questionIndex = 0; Screens.show('s-intro'); };
+      document.getElementById('btn-replay').onclick = function() { State.questionIndex = 0; State.videosDone = false; Screens.show('s-intro'); };
       document.getElementById('btn-skip').onclick = function() { Letter.skip_ = true; };
       document.getElementById('btn-voice').onclick = function() { Voice.toggle(); };
       document.getElementById('tl-back').onclick = function() { Screens.show(State.tlFrom || 's-final'); };
+      document.getElementById('btn-to-final').addEventListener('click', function(e) { if (State.videosDone) return; e.stopImmediatePropagation(); Videos.open(); }, true);
+      document.getElementById('btn-skip-videos').onclick = function() { Videos.finish(); };
       Lock.init();
       let resizeTimeout;
       window.addEventListener('resize', function() {
@@ -2115,7 +2124,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       {t: 'প্রথম দেখা হয়েছিল কবে? 😊', o: ['৬ অক্টোবর ২০১৯','২৬ সেপ্টেম্বর ২০১৯','১৪ নভেম্বর ২০১৯','২৬ ডিসেম্বর ২০১৯'], a: 0},
       {t: 'প্রপোজ করেছিলাম কবে? 💍', o: ['১৪ ফেব্রুয়ারি ২০২০','২৬ ডিসেম্বর ২০১৯','২৬ সেপ্টেম্বর ২০১৯','৬ অক্টোবর ২০১৯'], a: 1},
       {t: 'আমাদের বিয়ে কবে হয়েছিল? 👰🤵', o: ['১৪ মে ২০২২','২৬ মে ২০২৩','১৪ মে ২০২৩','১৪ এপ্রিল ২০২৩'], a: 2},
-      {t: 'সোনামণি কখন পৃথিবীতে এসেছে? 👶', o: ['রাত ৮:২০','সকাল ৮:২০','ভোর ৫টা','দুপুর ১২:২০'], a: 1}
+      {t: 'আয়াশ সোনা কখন পৃথিবীতে এসেছে? 👶', o: ['রাত ৮:২০','সকাল ৮:২০','ভোর ৫টা','দুপুর ১২:২০'], a: 1}
     ],
     start() { this.i = 0; this.s = 0; Screens.show('s-quiz'); this.show(); },
     show() {
@@ -2242,9 +2251,10 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
     g.addColorStop(0, '#0f0c29'); g.addColorStop(1, '#5b2a86'); x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
     const done = function() {
       const d = Counter.getDuration(CONFIG.coupleDate, new Date());
-      x.textAlign = 'center'; x.fillStyle = '#fff'; x.font = 'bold 84px "Hind Siliguri",sans-serif'; x.fillText('Forever Us ❤️', 540, 1000);
+      x.textAlign = 'center'; x.fillStyle = '#fff'; x.font = 'bold 84px "Hind Siliguri",sans-serif'; x.fillText('খুশি & আয়াশ ❤️', 540, 1000);
       x.font = '44px "Hind Siliguri",sans-serif'; x.fillText('একসাথে ' + d.years + ' বছর ' + d.months + ' মাস ' + d.days + ' দিন', 540, 1090);
       x.fillStyle = '#ffd700'; x.fillText('তোমাকে ভালোবাসি — চিরকাল 💕', 540, 1180);
+      x.fillStyle = '#fff'; x.font = '30px "Hind Siliguri",sans-serif'; x.fillText('মোছা. সানজিদা খাতুন (খুশি) · মোঃ আরিয়ান হোসেন আয়াশ', 540, 1270);
       try { const a = document.createElement('a'); a.download = 'forever-us.png'; a.href = c.toDataURL('image/png'); a.click(); } catch (e) { A11y.announce('সেভ করা যায়নি'); }
     };
     const fam = State.manifest.family || [], src = (fam.length ? fam : State.allImages)[0];
@@ -2254,6 +2264,37 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       x.save(); x.beginPath(); x.roundRect(90, 90, 900, 780, 40); x.clip(); x.drawImage(im, 90 + (900 - w) / 2, 90 + (780 - h) / 2, w, h); x.restore(); done(); };
     im.onerror = done; im.src = src;
   } };
+
+  const Videos = {
+    duck: false,
+    all() { return [].slice.call(document.querySelectorAll('#vid-list video')); },
+    async open() {
+      let list = [];
+      try { const r = await fetch('videos.json', {cache: 'no-cache'}); if (r.ok) list = await r.json(); } catch (e) {}
+      list = (Array.isArray(list) ? list : []).map(function(v) { return typeof v === 'string' ? {src: v} : v; }).filter(function(v) { return v && v.src; });
+      if (!list.length) { this.finish(); return; }
+      document.getElementById('vid-title').textContent = CONFIG.videoTitle;
+      document.getElementById('vid-sub').textContent = CONFIG.videoSub;
+      const box = document.getElementById('vid-list'); box.innerHTML = '';
+      list.forEach(function(v) {
+        const c = document.createElement('div'); c.className = 'vcard';
+        const el = document.createElement('video'); el.src = v.src; el.controls = true; el.playsInline = true; el.preload = 'metadata';
+        el.onplay = function() { Videos.all().forEach(function(o) { if (o !== el) o.pause(); }); if (BgMusic.playing) { Videos.duck = true; BgMusic.pause(); } };
+        el.onpause = el.onended = function() { setTimeout(function() { if (Videos.duck && !Videos.all().some(function(o) { return !o.paused; })) { Videos.duck = false; BgMusic.play(); } }, 50); };
+        c.appendChild(el);
+        const t = [v.title, v.date].filter(Boolean).join(' · ');
+        if (t) { const p = document.createElement('div'); p.className = 'cap'; p.textContent = t; c.appendChild(p); }
+        box.appendChild(c);
+      });
+      Screens.show('s-videos');
+    },
+    finish() {
+      this.all().forEach(function(o) { o.pause(); });
+      if (this.duck) { this.duck = false; BgMusic.play(); }
+      State.videosDone = true;
+      document.getElementById('btn-to-final').click();
+    }
+  };
 
   // ===================== EXPOSE TO GLOBAL =====================
   // Inline onclick handlers need global access to App
