@@ -8,7 +8,7 @@
 <meta name="description" content="তোমার জন্য একটা বিশেষ উপহার — ভালোবাসার ডিজিটাল অ্যালবাম">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; media-src 'self';">
 <title>Forever Us ❤️</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -295,6 +295,29 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
 .vcard{width:100%;margin-bottom:1.2rem}.vcard video{width:100%;max-height:60vh;border-radius:16px;background:#000}
 .vid-skip{position:sticky;bottom:calc(1rem + env(safe-area-inset-bottom,0px));align-self:flex-start;width:calc(100% - 6.5rem);max-width:340px;margin:1rem 0 0 .5rem;padding:.9rem 1rem;border:0;border-radius:50px;font-family:var(--font-body);font-size:1rem;font-weight:600;color:#fff;cursor:pointer;background:linear-gradient(135deg,#ff6b9d,#c084fc);box-shadow:0 0 24px rgba(255,107,157,.6);z-index:5}
 @media(min-width:600px){.vid-skip{align-self:center;width:auto;padding:.9rem 2rem}}
+.fsec{position:relative;z-index:1;width:100%;max-width:420px;margin-top:1.4rem;padding:1.1rem .8rem;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:rgba(255,255,255,.05);text-align:center}
+.fsec h3{font-family:var(--font-hand);font-size:1.35rem;color:#ffd700;margin-bottom:.7rem;font-weight:400}
+.fnote{font-size:.85rem;color:rgba(255,255,255,.65);margin-bottom:.7rem}
+#cps{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
+.cp{width:128px;height:78px;font-size:.78rem;line-height:1.3}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.fgrid .sm{margin:0;width:100%}
+#ow-btns .sm{display:block;margin:.4rem auto;width:100%}
+#s-candle{background:radial-gradient(circle at 50% 60%,#2b1a3a,#0a0612);align-items:center;text-align:center;padding:1.5rem 1rem;justify-content:safe center;transition:background 1s}
+#s-candle.lit{background:radial-gradient(circle at 50% 60%,#ffb36b,#7a2a5a)}
+.candles{display:flex;gap:1.1rem;justify-content:center;align-items:flex-end;height:130px;margin:1.5rem 0}
+.cdl{position:relative;display:flex;flex-direction:column;align-items:center}
+.cdl b{display:block;width:14px;height:64px;border-radius:3px;background:repeating-linear-gradient(45deg,#fff,#fff 6px,#ff6b9d 6px,#ff6b9d 12px)}
+.flame{display:block;width:12px;height:24px;margin-bottom:2px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(#fff6c8,#ffb703 60%,transparent);box-shadow:0 0 18px 6px rgba(255,183,3,.55);animation:flick .18s infinite alternate;transform-origin:bottom}
+.cdl.out .flame{opacity:0;transition:opacity .3s}
+.cdl.out::after{content:"💨";position:absolute;top:-26px;font-size:1.1rem;animation:rise 1.4s forwards}
+@keyframes flick{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.08,.93) rotate(3deg)}}
+@keyframes rise{from{opacity:.9;transform:translateY(0)}to{opacity:0;transform:translateY(-40px)}}
+.cd-bar{width:70%;max-width:260px;height:8px;border-radius:8px;background:rgba(255,255,255,.15);overflow:hidden;margin:0 auto 1rem}
+#cd-fill{height:100%;width:0;background:linear-gradient(90deg,#ff6b9d,#ffd700)}
+.cd-cake{font-size:7rem;line-height:1.1;opacity:0;transform:translateY(60px) scale(.5)}
+.cd-cake.show{animation:cakeIn 1s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes cakeIn{to{opacity:1;transform:none}}
+.cd-wish{font-family:var(--font-hand);font-size:1.8rem;color:#fff;opacity:0;margin-bottom:1rem}.cd-wish.show{animation:fadeInUp 1s forwards}
 </style>
 </head>
 <body>
@@ -548,6 +571,8 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
   <div class="final-emoji" aria-hidden="true">🎊</div>
   <h2 class="final-title" id="final-title">জন্মদিনের শুভেচ্ছা, খুশি!</h2>
   <p class="final-msg" id="final-msg">খুশি, তুমি আমার জীবনের সেরা উপহার। তোমাকে ভালোবাসি — আজ, কাল, চিরকাল! ❤️</p>
+  <div class="final-hearts" aria-hidden="true">🎂 🎁 🌹 ❤️</div>
+  <div class="fsec"><h3>⏳ আমাদের পথচলা</h3>
   <div class="final-counter" role="timer" aria-label="Time together" aria-live="off">
     <div class="final-counter-title" id="final-counter-title">আমরা একসাথে আছি</div>
     <div class="final-counter-nums">
@@ -558,17 +583,17 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       <div class="final-count-box"><div class="final-count-num" id="f-mins">0</div><div class="final-count-label">মিনিট</div></div>
     </div>
   </div>
-  <div class="final-hearts" aria-hidden="true">🎂 🎁 🌹 ❤️</div>
-  <div class="ch-desc" style="position:relative;z-index:1;margin:1rem 0 0"><div id="f-marry"></div><div id="f-baby"></div></div>
-  <div id="cps" style="display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;position:relative;z-index:1;margin-top:1rem"></div>
-  <div id="ow-btns" style="position:relative;z-index:1;margin-top:1rem"></div>
-  <div style="position:relative;z-index:1;margin-top:1rem"><button class="sm" id="btn-card">🖼️ কার্ড সেভ করো</button><button class="sm" onclick="App.showScreen('s-game')">🧩 গেম</button><button class="sm" onclick="App.openTimeline()">📅 টাইমলাইন</button><button class="sm" id="btn-replay">🔁 আবার দেখো</button><button class="btn-share" id="btn-share">📤 শেয়ার করো</button></div>
+  <div class="ch-desc" style="margin-top:.8rem"><div id="f-marry"></div><div id="f-baby"></div></div></div>
+  <div class="fsec"><h3>🎟️ তোমার ৫টা উপহার</h3><p class="fnote">আঙুল দিয়ে ঘষে দেখো</p><div id="cps"></div></div>
+  <div class="fsec"><h3>💌 সময়মতো খুলো</h3><div id="ow-btns"></div></div>
+  <div class="fsec"><h3>✨ আরও কিছু</h3><div class="fgrid"><button class="sm" id="btn-card">🖼️ কার্ড সেভ করো</button><button class="sm" onclick="App.showScreen('s-game')">🧩 গেম খেলো</button><button class="sm" onclick="App.openTimeline()">📅 টাইমলাইন</button><button class="sm" id="btn-share">📤 শেয়ার করো</button><button class="sm" id="btn-replay" style="grid-column:1/-1">🔁 আবার শুরু থেকে দেখো</button></div></div>
 </section>
 
 <section class="screen" id="s-lock" aria-hidden="true"><div style="font-size:3rem">🔐</div><h2 class="ch-title">শুধু খুশির জন্য 💕</h2><p class="ch-desc" id="lock-hint"></p><input id="pin" class="pill" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="PIN" style="text-align:center;font-size:1.4rem;letter-spacing:.5rem;width:200px"><button class="btn-start" id="pin-go" style="animation:none;margin-top:1rem">খোলো 💕</button><p id="pin-err" style="color:#ff9dc8;min-height:1.5em;margin-top:.5rem"></p></section>
 <section class="screen" id="s-quiz" aria-hidden="true"><div class="q-card"><div class="q-badge">🧠 কুইজ টাইম</div><div class="q-counter" id="qz-c"></div><h2 class="q-text" id="qz-q"></h2><div id="qz-o"></div><p id="qz-r" style="min-height:3em;margin-top:1rem"></p></div></section>
 <section class="screen" id="s-game" aria-hidden="true"><h2 class="ch-title">🧩 স্মৃতি মেলাও</h2><p class="ch-desc" id="gm-i"></p><div class="g" id="gm"></div><button class="sm" onclick="App.showScreen('s-final')">⬅️ ফিরে যাও</button></section>
 <section class="screen" id="s-videos" aria-hidden="true"><h2 class="ch-title" id="vid-title" style="margin-top:1rem"></h2><p class="ch-desc" id="vid-sub"></p><div id="vid-list" style="width:100%;max-width:420px"></div><button class="vid-skip" id="btn-skip-videos">🎁 ভিডিও বাদ দিয়ে মূল সারপ্রাইজে যাও</button></section>
+<section class="screen" id="s-candle" aria-hidden="true"><h2 class="ch-title" id="cd-title">🕯️ মোমবাতি নেভাও</h2><p class="ch-desc" id="cd-sub">মনে মনে একটা ইচ্ছা করো, তারপর ফোনের মাইকে জোরে ফুঁ দাও 💨</p><div class="candles" id="cd-candles"></div><div class="cd-bar" id="cd-bar"><div id="cd-fill"></div></div><p class="fnote" id="cd-hint"></p><button class="sm" id="cd-tap">💨 ফুঁ দিতে না পারলে এখানে চেপে ধরো</button><div class="cd-cake" id="cd-cake">🎂</div><div class="cd-wish" id="cd-wish">Happy Birthday, খুশি! 🎉</div><button class="vid-skip" id="cd-go" style="display:none;align-self:center;width:auto;padding:.9rem 2rem">🎁 সারপ্রাইজ দেখো</button></section>
 <section class="screen" id="s-timeline" aria-hidden="true"><h2 class="ch-title">📅 আমাদের টাইমলাইন</h2><div id="tl" style="max-width:420px;width:100%"></div><button class="sm" id="tl-back">⬅️ ফিরে যাও</button></section>
 </main>
 
@@ -659,9 +684,10 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
     babyDate: new Date('2026-02-26T08:20:00'),
     pin: '2609', pinHint: 'হিন্ট: আমাদের প্রথম কথার দিন + মাস (DDMM)', // pin: '' দিলে লক বন্ধ
     voice: 'music/voice.mp3',
+    videoDir: 'cassi', ghRepo: '', // ghRepo খালি থাকলে নিজে থেকে বুঝে নেয়
     videoTitle: '🎬 ক্যাসি বাবুর ভিডিও',
     videoSub: 'সময় থাকলে দেখো 💕 না চাইলে নিচের বাটনে চাপলেই মূল সারপ্রাইজে চলে যাবে',
-    coupons: ['🍽️ এক বেলা রান্না আমার তরফ থেকে','🎬 তোমার পছন্দের মুভি ডেট','💆 ১ ঘণ্টার রিল্যাক্সিং ম্যাসাজ'],
+    coupons: ['🍽️ এক বেলা রান্না আমার তরফ থেকে','🎬 তোমার পছন্দের মুভি ডেট','💆 ১ ঘণ্টার রিল্যাক্সিং ম্যাসাজ','☕ বিছানায় ব্রেকফাস্ট, আমার হাতে বানানো','🌅 শুধু আমাদের তিনজনের ঘুরতে যাওয়ার দিন'],
     openWhen: [
       {title:'যখন মন খারাপ', text:'জানি আজ দিনটা ভালো যাচ্ছে না। একটু নিঃশ্বাস নাও। আমি আছি, সবসময় তোমার পাশে। সব ঠিক হয়ে যাবে, আর আমি তোমার হাত ছাড়ব না। 💕'},
       {title:'যখন আমাকে মিস করছ', text:'আমিও তোমাকে মিস করছি, হয়তো এই মুহূর্তেই! চোখ বন্ধ করে আমাদের প্রথম দেখার কথা ভাবো। খুব তাড়াতাড়ি তোমার কাছে ফিরছি। ❤️'},
@@ -983,7 +1009,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       el.classList.add('active');
       el.setAttribute('aria-hidden', 'false');
       State.setTimeout(function() { el.style.opacity = '1'; }, 50);
-      el.scrollTop = 0; Nav.update(id);
+      el.scrollTop = 0; Nav.update(id); Save.set(id);
       if (id === 's-game') Game.start();
       if (id === 's-timeline') Timeline.build();
 
@@ -1078,7 +1104,8 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
             if (text) text.textContent = STRINGS.loading.ready;
             if (status) status.textContent = loadedCount > 0 ? loadedCount + STRINGS.loading.imagesLoaded : '';
             Progress.hide();
-            State.setTimeout(function() { Screens.show(CONFIG.pin ? 's-lock' : 's-intro'); resolve(); }, 800);
+            State.setTimeout(function() { let ok = false; try { ok = localStorage.getItem('fu_ok') === '1'; } catch (e) {}
+          Screens.show(CONFIG.pin && !ok ? 's-lock' : 's-intro'); resolve(); }, 800);
             return;
           }
           if (bar) bar.style.width = progress + '%';
@@ -1182,69 +1209,39 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
     list: [
       "তুমি কি জানো আজ কত special একটা দিন? 🎂",
       "তুমি কি মনে করো আমি তোমাকে সত্যিই ভালোবাসি? ❤️",
-      "তুমি কি মনে করো আমাদের প্রথম দেখা হওয়াটা ভাগ্যের লেখা ছিল? 🌟",
       "তুমি কি এখনো সেই প্রথম দিনের কথা মনে করতে পারো? 😊",
-      "তুমি কি জানো তোমাকে ছাড়া আমার জীবন কতটা অসম্পূর্ণ? 💔",
       "তুমি কি মনে করো আমাদের বিয়েটা সেরা সিদ্ধান্ত ছিল? 💍",
-      "তুমি কি বিশ্বাস করো আমি সারাজীবন তোমার পাশে থাকব? 🤝",
-      "তুমি কি জানো তুমি আমার সবচেয়ে বড় শক্তি? 💪",
       "তুমি কি মনে করো আমাদের আয়াশ তোমার মতোই সুন্দর? 👶",
       "তুমি কি জানো তোমাকে মা হতে দেখে আমি কতটা গর্বিত? 🤰",
-      "তুমি কি মনে করো আমাদের ছোট্ট সংসারটা স্বর্গের মতো? 🏡",
       "তুমি কি জানো তোমার হাসি দেখলে আমার সব কষ্ট দূর হয়ে যায়? 😍",
-      "তুমি কি বিশ্বাস করো আমাদের ভালোবাসা চিরকাল থাকবে? ♾️",
       "তুমি কি জানো তুমি আমার জীবনের সেরা উপহার? 🎁",
-      "তুমি কি মনে করো আমরা একসাথে সব বাধা পার করতে পারব? 🌈",
-      "তুমি কি জানো তোমার জন্মদিনটা আমার কাছে ঈদের চেয়েও বড়? 🎉",
       "তুমি কি অনুভব করো আমি প্রতিদিন তোমাকে আরও বেশি ভালোবাসি? 💕",
-      "তুমি কি জানো তুমি না থাকলে এই পরিবারটা অর্থহীন? 👨‍👩‍👧",
-      "তুমি কি মনে করো আমরা একসাথে বৃদ্ধ হব? 👴👵",
       "তুমি কি জানো আজকের এই surprise টা কতটা ভালোবেসে বানিয়েছি? 🎊"
     ],
 
     yesReplies: [
       ["💕","জানতাম তুমি জানবে! আজ শুধু তোমার দিন, আমার রানী! 👑🎂"],
       ["😍","তুমি বিশ্বাস করো বলেই আমি সবচেয়ে সুখী মানুষ! 💕"],
-      ["✨","হ্যাঁ! আল্লাহ আমাদের জন্য একে অপরকে লিখে রেখেছিলেন!"],
       ["💫","সেই স্মৃতি আমার হৃদয়ে চিরকাল থাকবে!"],
-      ["❤️","জানো বলেই তুমি সবসময় আমার পাশে থাকো!"],
       ["💍","এই কথাটা শুনে হৃদয় ভরে গেল! তুমিই আমার সেরা!"],
-      ["🤝","তোমার বিশ্বাসই আমার দায়িত্ব! কখনো ভাঙব না!"],
-      ["💪","তুমি জানো বলেই আমি প্রতিদিন শক্তিশালী হই!"],
       ["👶","একদম ঠিক! আমাদের আয়াশ তোমার মতোই সেরা!"],
       ["🥰","তুমি পৃথিবীর সেরা মা! আমি সত্যিই অনেক lucky!"],
-      ["🏡","তোমার সাথে যেকোনো জায়গাই স্বর্গ!"],
       ["😊","সবসময় হাসো! তোমার হাসিই আমার ওষুধ!"],
-      ["♾️","এই বিশ্বাসই আমাদের সবচেয়ে বড় শক্তি!"],
       ["🎁","তুমি জানো বলেই আমি সুখী! তুমি সত্যিই অমূল্য!"],
-      ["🌈","একসাথে থাকলে কোনো বাধাই বাধা না!"],
-      ["🎉","তাই এই দিনটা আরও special!"],
       ["💕","তুমি অনুভব করো বলেই আরও বেশি ভালোবাসি!"],
-      ["👨‍👩‍👧","তুমিই পরিবারের প্রাণ! তুমি ছাড়া সব অসম্পূর্ণ!"],
-      ["👴","তোমার সাথে বুড়ো হতে চাই!"],
       ["🎊","তুমি বুঝেছো! এটাই সবচেয়ে বড় পুরস্কার!"]
     ],
 
     noReplies: [
       ["😄","না জানলেও চলবে! মনে করিয়ে দিতে এসেছি!"],
       ["💪","না মনে করলেও প্রমাণ করে যাব সারাজীবন!"],
-      ["🌟","না মনে করলেও আমি করি! তুমি আমার নিয়তি!"],
       ["😄","ভুলে গেলেও চলবে! সারাজীবন মনে করিয়ে দেব!"],
-      ["🥺","না জানলে আজ থেকে জেনে নাও! তুমি ছাড়া অর্থহীন!"],
       ["😘","না মনে করলেও আমি করি! তোমাকে বিয়ে করা সেরা কাজ!"],
-      ["💪","না বিশ্বাস করলেও প্রমাণ করব! প্রতিদিন!"],
-      ["🌟","না জানলে জানো! তোমার হাসিই অনুপ্রেরণা!"],
       ["😍","আমি মনে করি! সে তোমার মতোই অসাধারণ!"],
       ["💪","না জানলে জেনে নাও! তুমি আমার hero!"],
-      ["😘","তুমি আছো বলেই স্বর্গ!"],
       ["😊","শুধু হেসে যাও! বাকিটা আমি দেখব!"],
-      ["❤️","ভালোবাসা কমেনি! আর কমবেও না!"],
       ["🎁","তুমি আল্লাহর সেরা নেয়ামত!"],
-      ["🤝","তোমার হাত ধরে সব পারব!"],
-      ["🎊","আজ শুধু তোমার উৎসব!"],
       ["😍","থামব না! প্রতিদিন আরও বেশি ভালোবাসব!"],
-      ["💕","তুমি সবার কেন্দ্র!"],
-      ["🥺","তোমার হাত ধরেই শেষ নিঃশ্বাস নিতে চাই!"],
       ["💕","তোমাকে অনেক অনেক ভালোবাসি!"]
     ],
 
@@ -1257,7 +1254,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       if (counterEl) counterEl.textContent = STRINGS.questions.counter.replace('{current}', idx + 1).replace('{total}', this.list.length);
       if (textEl) textEl.textContent = this.list[idx];
       if (badgeEl) badgeEl.textContent = STRINGS.questions.badge;
-      Progress.show();
+      Progress.show(); Save.set('s-questions');
       Progress.update(idx, this.list.length);
 
       const img = document.getElementById('q-img');
@@ -1831,13 +1828,18 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       });
 
       document.getElementById('btn-card').onclick = function() { Card.make(); };
-      document.getElementById('btn-replay').onclick = function() { State.questionIndex = 0; State.videosDone = false; Screens.show('s-intro'); };
+      document.getElementById('btn-replay').onclick = function() { State.questionIndex = 0; State.videosDone = false; State.candleDone = false; Save.clear(); Screens.show('s-intro'); };
       document.getElementById('btn-skip').onclick = function() { Letter.skip_ = true; };
       document.getElementById('btn-voice').onclick = function() { Voice.toggle(); };
       document.getElementById('tl-back').onclick = function() { Screens.show(State.tlFrom || 's-final'); };
-      document.getElementById('btn-to-final').addEventListener('click', function(e) { if (State.videosDone) return; e.stopImmediatePropagation(); Videos.open(); }, true);
+      document.getElementById('btn-to-final').addEventListener('click', function(e) { if (State.videosDone && State.candleDone) return; e.stopImmediatePropagation(); if (!State.videosDone) Videos.open(); else Candle.open(); }, true);
       document.getElementById('btn-skip-videos').onclick = function() { Videos.finish(); };
+      const tap = document.getElementById('cd-tap');
+      tap.onpointerdown = function(e) { e.preventDefault(); if (!Candle.hold) Candle.hold = setInterval(function() { Candle.blow(90); }, 90); };
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(function(ev) { tap.addEventListener(ev, function() { clearInterval(Candle.hold); Candle.hold = 0; }); });
+      document.getElementById('cd-go').onclick = function() { State.candleDone = true; document.getElementById('btn-to-final').click(); };
       Lock.init();
+      Resume.go();
       let resizeTimeout;
       window.addEventListener('resize', function() {
         clearTimeout(resizeTimeout);
@@ -2108,7 +2110,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
   const Lock = { init() {
     const pin = document.getElementById('pin');
     const go = function() {
-      if (pin.value.trim() === CONFIG.pin) { Screens.show('s-intro'); return; }
+      if (pin.value.trim() === CONFIG.pin) { try { localStorage.setItem('fu_ok', '1'); } catch (e) {} Screens.show('s-intro'); return; }
       document.getElementById('pin-err').textContent = 'ভুল হয়েছে 🙈 আবার চেষ্টা করো';
       pin.style.animation = 'none'; void pin.offsetWidth; pin.style.animation = 'shake .4s';
     };
@@ -2268,17 +2270,36 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
   const Videos = {
     duck: false,
     all() { return [].slice.call(document.querySelectorAll('#vid-list video')); },
-    async open() {
+    async list() {
       let list = [];
       try { const r = await fetch('videos.json', {cache: 'no-cache'}); if (r.ok) list = await r.json(); } catch (e) {}
       list = (Array.isArray(list) ? list : []).map(function(v) { return typeof v === 'string' ? {src: v} : v; }).filter(function(v) { return v && v.src; });
+      if (list.length) return list;
+      try {
+        const h = location.hostname, seg = location.pathname.split('/')[1] || '';
+        let repo = CONFIG.ghRepo;
+        if (!repo && /\.github\.io$/.test(h)) repo = h.split('.')[0] + '/' + ((seg && seg.indexOf('.') < 0) ? seg : h);
+        if (!repo) return [];
+        const r = await fetch('https://api.github.com/repos/' + repo + '/contents/' + CONFIG.videoDir);
+        if (!r.ok) return [];
+        const files = (await r.json()).filter(function(f) { return f.type === 'file' && /\.(mp4|webm|m4v|mov)$/i.test(f.name); });
+        const base = function(n) { return n.replace(/\.[^.]+$/, ''); };
+        files.sort(function(a, b) { return base(a.name).localeCompare(base(b.name), undefined, {numeric: true}); });
+        return files.map(function(f, i) { return {src: CONFIG.videoDir + '/' + encodeURIComponent(f.name), title: 'ভিডিও ' + (i + 1).toLocaleString('bn-BD') + ' / ' + files.length.toLocaleString('bn-BD')}; });
+      } catch (e) { return []; }
+    },
+    async open() {
+      const list = await this.list();
       if (!list.length) { this.finish(); return; }
       document.getElementById('vid-title').textContent = CONFIG.videoTitle;
       document.getElementById('vid-sub').textContent = CONFIG.videoSub;
       const box = document.getElementById('vid-list'); box.innerHTML = '';
+      if (this.io) this.io.disconnect();
+      this.io = window.IntersectionObserver ? new IntersectionObserver(function(es) { es.forEach(function(en) { if (en.isIntersecting) { const v = en.target; v.preload = 'metadata'; v.src = v.dataset.src + '#t=0.1'; Videos.io.unobserve(v); } }); }, {rootMargin: '600px'}) : null;
       list.forEach(function(v) {
         const c = document.createElement('div'); c.className = 'vcard';
-        const el = document.createElement('video'); el.src = v.src; el.controls = true; el.playsInline = true; el.preload = 'metadata';
+        const el = document.createElement('video'); el.dataset.src = v.src; el.controls = true; el.playsInline = true; el.preload = 'none';
+        if (Videos.io) Videos.io.observe(el); else { el.preload = 'metadata'; el.src = v.src; }
         el.onplay = function() { Videos.all().forEach(function(o) { if (o !== el) o.pause(); }); if (BgMusic.playing) { Videos.duck = true; BgMusic.pause(); } };
         el.onpause = el.onended = function() { setTimeout(function() { if (Videos.duck && !Videos.all().some(function(o) { return !o.paused; })) { Videos.duck = false; BgMusic.play(); } }, 50); };
         c.appendChild(el);
@@ -2293,6 +2314,93 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       if (this.duck) { this.duck = false; BgMusic.play(); }
       State.videosDone = true;
       document.getElementById('btn-to-final').click();
+    }
+  };
+
+  const Save = {
+    set(id) {
+      try {
+        if (id !== 's-questions' && id !== 's-quiz' && id !== 's-letter' && id !== 's-gallery' && id !== 's-videos' && id !== 's-candle' && id !== 's-final' && id !== 's-game' && id !== 's-timeline' && CONFIG.chapters.indexOf(id.slice(2)) < 0) return;
+        localStorage.setItem('fu_save', JSON.stringify({s: id, q: State.questionIndex || 0}));
+      } catch (e) {}
+    },
+    get() { try { return JSON.parse(localStorage.getItem('fu_save')); } catch (e) { return null; } },
+    clear() { try { localStorage.removeItem('fu_save'); } catch (e) {} }
+  };
+
+  const Resume = { go() {
+    const sv = Save.get(); if (!sv || !sv.s) return;
+    const id = sv.s;
+    if (id === 's-questions') { State.questionIndex = sv.q || 0; Screens.show(id); Questions.load(); }
+    else if (id === 's-quiz') Quiz.start();
+    else if (CONFIG.chapters.indexOf(id.slice(2)) > -1) { Chapters.init(); Screens.show(id); }
+    else if (id === 's-letter') Screens.show(id);
+    else if (id === 's-gallery') document.getElementById('btn-to-gallery').click();
+    else if (id === 's-videos') { State.videosDone = false; Videos.open(); }
+    else if (id === 's-candle') { State.videosDone = true; State.candleDone = false; Candle.open(); }
+    else { State.videosDone = true; State.candleDone = true; document.getElementById('btn-to-final').click(); }
+  } };
+
+  const Candle = {
+    n: 5, out: 0, power: 0, done: false, hold: 0, was: false, stream: null, ctx: null, raf: 0,
+    open() {
+      this.out = 0; this.power = 0; this.done = false;
+      const c = document.getElementById('cd-candles'); c.innerHTML = '';
+      for (let i = 0; i < this.n; i++) { const d = document.createElement('div'); d.className = 'cdl'; d.innerHTML = '<i class="flame"></i><b></b>'; c.appendChild(d); }
+      document.getElementById('s-candle').classList.remove('lit');
+      ['cd-cake', 'cd-wish'].forEach(function(id) { document.getElementById(id).classList.remove('show'); });
+      document.getElementById('cd-go').style.display = 'none';
+      document.getElementById('cd-bar').style.display = ''; document.getElementById('cd-tap').style.display = '';
+      document.getElementById('cd-fill').style.width = '0';
+      document.getElementById('cd-title').textContent = '🕯️ মোমবাতি নেভাও';
+      document.getElementById('cd-candles').style.display = ''; document.getElementById('cd-sub').style.display = '';
+      document.getElementById('cd-hint').textContent = '';
+      this.was = BgMusic.playing; if (this.was) BgMusic.pause();
+      Screens.show('s-candle'); this.listen();
+    },
+    async listen() {
+      const self = this, hint = document.getElementById('cd-hint');
+      try {
+        self.stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}});
+        const AC = window.AudioContext || window.webkitAudioContext; self.ctx = new AC();
+        const an = self.ctx.createAnalyser(); an.fftSize = 1024; self.ctx.createMediaStreamSource(self.stream).connect(an);
+        const buf = new Float32Array(an.fftSize); let last = performance.now();
+        hint.textContent = '🎤 মাইক চালু আছে, জোরে ফুঁ দাও';
+        const tick = function() {
+          if (self.done || !self.stream) return;
+          an.getFloatTimeDomainData(buf); let sum = 0;
+          for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+          const now = performance.now(), dt = now - last; last = now;
+          self.blow(Math.sqrt(sum / buf.length) > 0.09 ? dt : -dt * 0.5);
+          self.raf = requestAnimationFrame(tick);
+        };
+        tick();
+      } catch (e) { hint.textContent = 'মাইক চালু হয়নি, তাই নিচের বাটনটা চেপে ধরো'; }
+    },
+    blow(d) {
+      if (this.done) return;
+      this.power = Math.max(0, this.power + d);
+      const f = Math.min(1, this.power / 1500);
+      document.getElementById('cd-fill').style.width = (f * 100) + '%';
+      const cs = document.querySelectorAll('#cd-candles .cdl'), want = Math.floor(f * this.n + 0.0001);
+      while (this.out < want) { cs[this.out].classList.add('out'); this.out++; }
+      if (this.out >= this.n) this.finish();
+    },
+    finish() {
+      this.done = true; clearInterval(this.hold); cancelAnimationFrame(this.raf);
+      if (this.stream) { this.stream.getTracks().forEach(function(t) { t.stop(); }); this.stream = null; }
+      if (this.ctx) { try { this.ctx.close(); } catch (e) {} this.ctx = null; }
+      document.getElementById('cd-bar').style.display = 'none'; document.getElementById('cd-tap').style.display = 'none';
+      document.getElementById('cd-hint').textContent = '';
+      document.getElementById('cd-title').textContent = '✨ আলো জ্বলে উঠল!';
+      State.setTimeout(function() {
+        document.getElementById('s-candle').classList.add('lit');
+        document.getElementById('cd-candles').style.display = 'none'; document.getElementById('cd-sub').style.display = 'none';
+        document.getElementById('cd-cake').classList.add('show'); Effects.burstConfetti(); AudioMgr.playSuccess();
+      }, 700);
+      State.setTimeout(function() { document.getElementById('cd-wish').classList.add('show'); }, 1500);
+      State.setTimeout(function() { document.getElementById('cd-go').style.display = ''; }, 2600);
+      if (this.was) BgMusic.play();
     }
   };
 
