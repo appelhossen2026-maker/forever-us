@@ -318,6 +318,12 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
 .cd-cake.show{animation:cakeIn 1s cubic-bezier(.2,1.4,.4,1) forwards}
 @keyframes cakeIn{to{opacity:1;transform:none}}
 .cd-wish{font-family:var(--font-hand);font-size:1.8rem;color:#fff;opacity:0;margin-bottom:1rem}.cd-wish.show{animation:fadeInUp 1s forwards}
+#gallery-popup .gp-grid{display:flex;grid-template-columns:none;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:.8rem;flex:1;min-height:0;align-items:center;-webkit-overflow-scrolling:touch}
+.gp-slide{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:.6rem}
+#gallery-popup .gp-img{width:100%;height:auto;max-height:54vh;max-height:54dvh;aspect-ratio:auto;object-fit:contain;background:#000}
+#gallery-popup .gp-img:hover,#gallery-popup .gp-img:focus-visible{transform:none}
+.gp-cap{color:rgba(255,255,255,.85);font-size:.9rem;text-align:center}
+.gp-nav{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:900px;color:rgba(255,255,255,.65);font-size:.85rem;padding:.6rem 0 4.6rem;flex-shrink:0}
 </style>
 </head>
 <body>
@@ -532,6 +538,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
     <button class="btn-close-gp" id="btn-close-gp">✕ বন্ধ করো</button>
   </div>
   <div class="gp-grid" id="gp-grid"></div>
+  <div class="gp-nav"><button class="sm" id="gp-prev" aria-label="আগের ছবি">◀</button><span>পাশে সোয়াইপ করো 👉</span><button class="sm" id="gp-next" aria-label="পরের ছবি">▶</button></div>
 </div>
 
 <div id="fs" role="dialog" aria-modal="true" aria-label="Fullscreen image" aria-hidden="true">
@@ -586,13 +593,13 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
   <div class="ch-desc" style="margin-top:.8rem"><div id="f-marry"></div><div id="f-baby"></div></div></div>
   <div class="fsec"><h3>🎟️ তোমার ৫টা উপহার</h3><p class="fnote">আঙুল দিয়ে ঘষে দেখো</p><div id="cps"></div></div>
   <div class="fsec"><h3>💌 সময়মতো খুলো</h3><div id="ow-btns"></div></div>
-  <div class="fsec"><h3>✨ আরও কিছু</h3><div class="fgrid"><button class="sm" id="btn-card">🖼️ কার্ড সেভ করো</button><button class="sm" onclick="App.showScreen('s-game')">🧩 গেম খেলো</button><button class="sm" onclick="App.openTimeline()">📅 টাইমলাইন</button><button class="sm" id="btn-replay" style="grid-column:1/-1">🔁 আবার শুরু থেকে দেখো</button></div></div>
+  <div class="fsec"><h3>✨ আরও কিছু</h3><div class="fgrid"><button class="sm" id="btn-card">🖼️ কার্ড সেভ করো</button><button class="sm" onclick="App.showScreen('s-game')">🧩 গেম খেলো</button><button class="sm" onclick="App.openTimeline()">📅 টাইমলাইন</button><button class="sm" id="btn-share">📤 শেয়ার করো</button><button class="sm" id="btn-replay" style="grid-column:1/-1">🔁 আবার শুরু থেকে দেখো</button></div></div>
 </section>
 
 <section class="screen" id="s-lock" aria-hidden="true"><div style="font-size:3rem">🔐</div><h2 class="ch-title">শুধু খুশির জন্য 💕</h2><p class="ch-desc" id="lock-hint"></p><input id="pin" class="pill" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="PIN" style="text-align:center;font-size:1.4rem;letter-spacing:.5rem;width:200px"><button class="btn-start" id="pin-go" style="animation:none;margin-top:1rem">খোলো 💕</button><p id="pin-err" style="color:#ff9dc8;min-height:1.5em;margin-top:.5rem"></p></section>
 <section class="screen" id="s-quiz" aria-hidden="true"><div class="q-card"><div class="q-badge">🧠 কুইজ টাইম</div><div class="q-counter" id="qz-c"></div><h2 class="q-text" id="qz-q"></h2><div id="qz-o"></div><p id="qz-r" style="min-height:3em;margin-top:1rem"></p></div></section>
 <section class="screen" id="s-game" aria-hidden="true"><h2 class="ch-title">🧩 স্মৃতি মেলাও</h2><p class="ch-desc" id="gm-i"></p><div class="g" id="gm"></div><button class="sm" onclick="App.showScreen('s-final')">⬅️ ফিরে যাও</button></section>
-<section class="screen" id="s-videos" aria-hidden="true"><h2 class="ch-title" id="vid-title" style="margin-top:1rem"></h2><p class="ch-desc" id="vid-sub"></p><div id="vid-list" style="width:100%;max-width:420px"></div><button class="vid-skip" id="btn-skip-videos">🎁 ভিডিও বাদ দিয়ে মূল সারপ্রাইজে যাও</button></section>
+<section class="screen" id="s-videos" aria-hidden="true"><h2 class="ch-title" id="vid-title" style="margin-top:1rem"></h2><p class="ch-desc" id="vid-sub"></p><div id="vid-list" style="width:100%;max-width:420px"></div><button class="vid-skip" id="btn-skip-videos">Skip Video</button></section>
 <section class="screen" id="s-candle" aria-hidden="true"><h2 class="ch-title" id="cd-title">🕯️ মোমবাতি নেভাও</h2><p class="ch-desc" id="cd-sub">মনে মনে একটা ইচ্ছা করো, তারপর ফোনের মাইকে জোরে ফুঁ দাও 💨</p><div class="candles" id="cd-candles"></div><div class="cd-bar" id="cd-bar"><div id="cd-fill"></div></div><p class="fnote" id="cd-hint"></p><button class="sm" id="cd-tap">💨 ফুঁ দিতে না পারলে এখানে চেপে ধরো</button><div class="cd-cake" id="cd-cake">🎂</div><div class="cd-wish" id="cd-wish">Happy Birthday, খুশি! 🎉</div><button class="vid-skip" id="cd-go" style="display:none;align-self:center;width:auto;padding:.9rem 2rem">🎁 সারপ্রাইজ দেখো</button></section>
 <section class="screen" id="s-timeline" aria-hidden="true"><h2 class="ch-title">📅 আমাদের টাইমলাইন</h2><div id="tl" style="max-width:420px;width:100%"></div><button class="sm" id="tl-back">⬅️ ফিরে যাও</button></section>
 </main>
@@ -684,8 +691,10 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
     babyDate: new Date('2026-02-26T08:20:00'),
     pin: '2609', pinHint: 'হিন্ট: আমাদের প্রথম কথার দিন + মাস (DDMM)', // pin: '' দিলে লক বন্ধ
     voice: 'music/voice.mp3',
+    questionPhoto: '', // সব প্রশ্নে একটাই ছবি চাইলে এখানে ছবির পাথ দাও, যেমন 'images/family/1.jpg'
+    questionTopics: ['family','proposal','meet','marriage','baby-born','baby-coming','picture','family','marriage','family'], // প্রতিটা প্রশ্নে কোন স্মৃতির ছবি আসবে
     videoDir: 'cassi', ghRepo: '', // ghRepo খালি থাকলে নিজে থেকে বুঝে নেয়
-    videoTitle: '🎬 ক্যাসি বাবুর ভিডিও',
+    videoTitle: '🎬 আরিয়ানের গ্যালারি',
     videoSub: 'সময় থাকলে দেখো 💕 না চাইলে নিচের বাটনে চাপলেই মূল সারপ্রাইজে চলে যাবে',
     coupons: ['🍽️ এক বেলা রান্না আমার তরফ থেকে','🎬 তোমার পছন্দের মুভি ডেট','💆 ১ ঘণ্টার রিল্যাক্সিং ম্যাসাজ','☕ বিছানায় ব্রেকফাস্ট, আমার হাতে বানানো','🌅 শুধু আমাদের তিনজনের ঘুরতে যাওয়ার দিন'],
     openWhen: [
@@ -1260,13 +1269,21 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       const img = document.getElementById('q-img');
       const box = document.getElementById('q-img-box');
       if (State.allImages.length > 0 && img && box) {
-        img.src = State.allImages[idx % State.allImages.length];
+        img.src = Questions.photoFor(idx);
         img.alt = 'Question ' + (idx + 1) + ' related image';
         box.classList.remove('empty');
       } else if (box) {
         box.classList.add('empty');
       }
       A11y.announce('প্রশ্ন ' + (idx + 1) + ': ' + this.list[idx]);
+    },
+
+    photoFor(idx) {
+      if (CONFIG.questionPhoto) return CONFIG.questionPhoto;
+      const keys = CONFIG.questionTopics || [], k = keys[idx];
+      const imgs = (State.manifest && State.manifest[k]) || [];
+      if (imgs.length) { let n = 0; for (let j = 0; j < idx; j++) if (keys[j] === k) n++; return imgs[n % imgs.length]; }
+      return State.allImages[idx % State.allImages.length];
     },
 
     showPopup(type) {
@@ -1415,21 +1432,29 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
         grid.innerHTML = '<p style="color:white;padding:2rem;text-align:center;grid-column:1/-1">' + STRINGS.gallery.noImages + '</p>';
       } else {
         imgs.forEach(function(src, i) {
+          const slide = document.createElement('div'); slide.className = 'gp-slide';
           const img = document.createElement('img');
           img.src = src;
           img.alt = title + ' photo ' + (i + 1);
           img.className = 'gp-img';
-          img.loading = 'lazy';
+          img.loading = i < 2 ? 'eager' : 'lazy';
           img.decoding = 'async';
-          img.onerror = function() { img.style.display = 'none'; };
+          img.onerror = function() { slide.style.display = 'none'; };
           img.addEventListener('click', function() { Fullscreen.open(src); });
           img.addEventListener('keydown', function(e) { if (e.key === 'Enter') Fullscreen.open(src); });
           img.setAttribute('tabindex', '0');
           img.setAttribute('role', 'button');
-          grid.appendChild(img);
+          const cap = document.createElement('div'); cap.className = 'gp-cap';
+          cap.textContent = (i + 1).toLocaleString('bn-BD') + ' / ' + imgs.length.toLocaleString('bn-BD') + (capText(src) ? ' · ' + capText(src) : '');
+          slide.appendChild(img); slide.appendChild(cap); grid.appendChild(slide);
         });
       }
 
+      grid.scrollLeft = 0;
+      const step = function(d) { grid.scrollBy({left: d * grid.clientWidth, behavior: 'smooth'}); };
+      document.getElementById('gp-prev').onclick = function() { step(-1); };
+      document.getElementById('gp-next').onclick = function() { step(1); };
+      grid.onkeydown = function(e) { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); };
       const popup = document.getElementById('gallery-popup');
       popup.classList.add('show');
       popup.setAttribute('aria-hidden', 'false');
@@ -2352,7 +2377,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       document.getElementById('cd-go').style.display = 'none';
       document.getElementById('cd-bar').style.display = ''; document.getElementById('cd-tap').style.display = '';
       document.getElementById('cd-fill').style.width = '0';
-      document.getElementById('cd-title').textContent = '🕯️ মোমবাতি নেভাও';
+      document.getElementById('cd-title').textContent = '🕯️ মোমবাতি নেভাও'; document.getElementById('cd-title').style.fontSize = '';
       document.getElementById('cd-candles').style.display = ''; document.getElementById('cd-sub').style.display = '';
       document.getElementById('cd-hint').textContent = '';
       this.was = BgMusic.playing; if (this.was) BgMusic.pause();
@@ -2392,7 +2417,8 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
       if (this.ctx) { try { this.ctx.close(); } catch (e) {} this.ctx = null; }
       document.getElementById('cd-bar').style.display = 'none'; document.getElementById('cd-tap').style.display = 'none';
       document.getElementById('cd-hint').textContent = '';
-      document.getElementById('cd-title').textContent = '✨ আলো জ্বলে উঠল!';
+      document.getElementById('cd-title').textContent = '✨ তোমার ভবিষ্যৎ উজ্জ্বল আলোয় আলোকিত থাকুক সবসময় ✨';
+      document.getElementById('cd-title').style.fontSize = '1.5rem';
       State.setTimeout(function() {
         document.getElementById('s-candle').classList.add('lit');
         document.getElementById('cd-candles').style.display = 'none'; document.getElementById('cd-sub').style.display = 'none';
